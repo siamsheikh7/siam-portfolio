@@ -24,24 +24,17 @@ export function Header() {
   const [activeSection, setActiveSection] = useState("home");
   const [isScrolled, setIsScrolled] = useState(false);
 
-  // Scroll detection
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
     };
 
-    window.addEventListener("scroll", handleScroll, {
-      passive: true,
-    });
-
+    window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
 
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Active navigation section
   useEffect(() => {
     const sections = navigation
       .filter((item) => !item.external)
@@ -54,9 +47,7 @@ export function Header() {
       (entries) => {
         const visibleSections = entries
           .filter((entry) => entry.isIntersecting)
-          .sort(
-            (a, b) => b.intersectionRatio - a.intersectionRatio
-          );
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
 
         if (visibleSections.length > 0) {
           setActiveSection(visibleSections[0].target.id);
@@ -73,7 +64,6 @@ export function Header() {
     return () => observer.disconnect();
   }, []);
 
-  // Prevent background scrolling on mobile menu
   useEffect(() => {
     document.body.style.overflow = isMenuOpen ? "hidden" : "";
 
@@ -82,31 +72,26 @@ export function Header() {
     };
   }, [isMenuOpen]);
 
-  // Close mobile menu when screen becomes desktop-sized
   useEffect(() => {
     const mediaQuery = window.matchMedia("(min-width: 768px)");
 
     const handleResize = () => {
-      if (mediaQuery.matches) {
-        setIsMenuOpen(false);
-      }
+      if (mediaQuery.matches) setIsMenuOpen(false);
     };
 
     mediaQuery.addEventListener("change", handleResize);
 
-    return () => {
-      mediaQuery.removeEventListener("change", handleResize);
-    };
+    return () => mediaQuery.removeEventListener("change", handleResize);
   }, []);
 
   const closeMenu = () => setIsMenuOpen(false);
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-500 ${
         isScrolled
-          ? "border-b border-white/10 bg-[#08090d]/85 shadow-lg shadow-black/10 backdrop-blur-2xl"
-          : "border-b border-transparent bg-transparent"
+          ? "border-white/[0.08] bg-[#08090d]/85 shadow-[0_8px_35px_rgba(0,0,0,0.18)] backdrop-blur-2xl"
+          : "border-transparent bg-transparent"
       }`}
     >
       <div className="mx-auto flex h-[82px] max-w-[1440px] items-center justify-between gap-3 px-5 sm:px-8 lg:px-10 xl:px-16">
@@ -117,17 +102,17 @@ export function Header() {
           onClick={closeMenu}
           className="group flex shrink-0 items-center gap-3"
         >
-          <span className="text-[30px] font-black tracking-[-2px] text-white">
+          <span className="text-[30px] font-black tracking-[-2px] text-white transition-transform duration-300 group-hover:scale-[1.04]">
             SS<span className="text-blue-500">.</span>
           </span>
 
-          <span className="hidden border-l border-white/15 pl-3 text-[11px] font-medium uppercase tracking-[2px] text-white/50 sm:block">
+          <span className="hidden border-l border-white/15 pl-3 text-[11px] font-semibold uppercase tracking-[2.5px] text-white/45 sm:block">
             Portfolio
           </span>
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden min-w-0 flex-1 items-center justify-center gap-3 md:flex lg:gap-4 xl:gap-6 2xl:gap-8">
+        <nav className="hidden min-w-0 flex-1 items-center justify-center gap-4 md:flex lg:gap-5 xl:gap-7 2xl:gap-8">
           {navigation.map((item) => {
             const isActive =
               !item.external && activeSection === item.href.slice(1);
@@ -137,12 +122,8 @@ export function Header() {
                 key={item.label}
                 href={item.href}
                 target={item.external ? "_blank" : undefined}
-                rel={
-                  item.external
-                    ? "noopener noreferrer"
-                    : undefined
-                }
-                className={`group relative flex shrink-0 items-center gap-1 py-2 text-[10px] font-medium transition-colors sm:text-[11px] lg:text-[12px] ${
+                rel={item.external ? "noopener noreferrer" : undefined}
+                className={`group relative flex shrink-0 items-center gap-1.5 py-3 text-[12px] font-semibold tracking-[0.15px] transition-all duration-300 lg:text-[12.5px] xl:text-[13px] ${
                   isActive
                     ? "text-white"
                     : "text-white/55 hover:text-white"
@@ -152,19 +133,25 @@ export function Header() {
 
                 {item.external && (
                   <ArrowUpRight
-                    size={11}
-                    className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    size={13}
+                    strokeWidth={1.8}
+                    className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                   />
                 )}
 
                 {!item.external && (
-                  <span
-                    className={`absolute -bottom-1 left-0 h-[2px] rounded-full bg-blue-500 transition-all duration-300 ${
-                      isActive
-                        ? "w-full"
-                        : "w-0 group-hover:w-full"
-                    }`}
-                  />
+                  <>
+                    <span
+                      className={`absolute -bottom-0.5 left-0 h-[2px] rounded-full bg-blue-500 transition-all duration-300 ${
+                        isActive
+                          ? "w-full"
+                          : "w-0 group-hover:w-full"
+                      }`}
+                    />
+                    {isActive && (
+                      <span className="absolute -bottom-0.5 left-1/2 h-2 w-8 -translate-x-1/2 rounded-full bg-blue-500/30 blur-md" />
+                    )}
+                  </>
                 )}
               </Link>
             );
@@ -172,23 +159,23 @@ export function Header() {
         </nav>
 
         {/* Desktop Actions */}
-        <div className="hidden shrink-0 items-center gap-4 lg:flex">
+        <div className="hidden shrink-0 items-center gap-5 lg:flex">
           <Link
             href="/login"
-            className="text-[12px] font-medium text-white/60 transition-colors hover:text-white"
+            className="text-[12px] font-semibold tracking-wide text-white/55 transition-colors duration-300 hover:text-white"
           >
             Login
           </Link>
 
           <Link
             href="#contact"
-            className="group flex items-center gap-2 rounded-full border border-white/20 bg-white px-4 py-3 text-[11px] font-semibold text-black transition-all duration-300 hover:border-blue-400 hover:bg-blue-500 hover:text-white xl:px-5"
+            className="group relative flex items-center gap-2 overflow-hidden rounded-full border border-white/20 bg-white px-5 py-3 text-[12px] font-bold tracking-wide text-black shadow-[0_4px_20px_rgba(255,255,255,0.06)] transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-400 hover:bg-blue-500 hover:text-white hover:shadow-[0_6px_24px_rgba(37,99,235,0.25)]"
           >
-            Let's Talk
+            <span className="relative z-10">Let's Talk</span>
 
             <ArrowUpRight
-              size={14}
-              className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              size={15}
+              className="relative z-10 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
             />
           </Link>
         </div>
@@ -200,13 +187,9 @@ export function Header() {
           aria-label={isMenuOpen ? "Close menu" : "Open menu"}
           aria-expanded={isMenuOpen}
           aria-controls="mobile-navigation"
-          className="relative z-[60] flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white transition-colors hover:bg-white/10 md:hidden"
+          className="relative z-[60] flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-white transition-all duration-300 hover:border-blue-400/50 hover:bg-white/10 md:hidden"
         >
-          {isMenuOpen ? (
-            <X size={21} />
-          ) : (
-            <Menu size={21} />
-          )}
+          {isMenuOpen ? <X size={21} /> : <Menu size={21} />}
         </button>
       </div>
 
@@ -217,12 +200,12 @@ export function Header() {
         className={`fixed inset-0 z-50 bg-[#08090d] transition-all duration-500 md:hidden ${
           isMenuOpen
             ? "visible translate-y-0 opacity-100"
-            : "invisible -translate-y-3 opacity-0 pointer-events-none"
+            : "invisible pointer-events-none -translate-y-3 opacity-0"
         }`}
       >
         <div className="flex h-full flex-col justify-center overflow-y-auto px-8 pb-10 pt-24 sm:px-14">
 
-          <p className="mb-8 text-[10px] font-semibold uppercase tracking-[4px] text-blue-400">
+          <p className="mb-8 text-[10px] font-bold uppercase tracking-[4px] text-blue-400">
             Navigation
           </p>
 
@@ -236,22 +219,16 @@ export function Header() {
                   key={item.label}
                   href={item.href}
                   target={item.external ? "_blank" : undefined}
-                  rel={
-                    item.external
-                      ? "noopener noreferrer"
-                      : undefined
-                  }
+                  rel={item.external ? "noopener noreferrer" : undefined}
                   onClick={closeMenu}
                   tabIndex={isMenuOpen ? 0 : -1}
-                  className={`group flex items-center justify-between border-b border-white/10 py-4 text-[25px] font-medium tracking-tight transition-colors sm:text-[32px] ${
+                  className={`group flex items-center justify-between border-b border-white/[0.08] py-4 text-[25px] font-medium tracking-tight transition-colors sm:text-[32px] ${
                     isActive
                       ? "text-white"
                       : "text-white/45 hover:text-white"
                   }`}
                   style={{
-                    transitionDelay: isMenuOpen
-                      ? `${index * 45}ms`
-                      : "0ms",
+                    transitionDelay: isMenuOpen ? `${index * 45}ms` : "0ms",
                   }}
                 >
                   <span>{item.label}</span>
@@ -271,7 +248,7 @@ export function Header() {
               href="/login"
               onClick={closeMenu}
               tabIndex={isMenuOpen ? 0 : -1}
-              className="text-sm font-medium text-white/60 transition-colors hover:text-white"
+              className="text-sm font-semibold text-white/60 transition-colors hover:text-white"
             >
               Login
             </Link>
@@ -280,7 +257,7 @@ export function Header() {
               href="#contact"
               onClick={closeMenu}
               tabIndex={isMenuOpen ? 0 : -1}
-              className="flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-black transition-colors hover:bg-blue-500 hover:text-white"
+              className="flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-bold text-black transition-all duration-300"
             >
               Let's Talk
               <ArrowUpRight size={16} />
