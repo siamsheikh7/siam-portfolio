@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -399,9 +398,9 @@ function TechnologyParticleAnimation() {
           particle.radius * 1.5
         );
 
-        gradient.addColorStop(0, "#FCEAF0");
+        gradient.addColorStop(0, "#FFEAF0");
         gradient.addColorStop(0.38, particle.color);
-        gradient.addColorStop(1, "#351525");
+        gradient.addColorStop(1, "#702038");
 
         ctx.globalAlpha = particle.alpha;
         ctx.beginPath();
@@ -536,9 +535,6 @@ export function AboutSection() {
 
           <h2 className="max-w-3xl text-3xl font-semibold leading-[1.2] tracking-[-1.3px] text-[#351525] sm:text-4xl lg:text-[46px]">
             Behind the code,
-            <span className="block text-[#A52D50]/55">
-              there's a creative mind.
-            </span>
           </h2>
         </div>
 
@@ -725,7 +721,7 @@ export function AboutSection() {
           }
         }
 
-        /* PARTICLE STAGE */
+        /* DARK PARTICLE STAGE */
 
         .particle-stage {
           position: relative;
@@ -733,18 +729,18 @@ export function AboutSection() {
           height: 480px;
           overflow: hidden;
           isolation: isolate;
-          border: 1px solid rgba(165,45,80,.14);
+          border: 1px solid rgba(212,154,170,.2);
           border-radius: 26px;
           background:
             radial-gradient(
               circle at 50% 38%,
-              rgba(165,45,80,.09),
+              rgba(165,45,80,.22),
               transparent 58%
             ),
-            linear-gradient(145deg, #ffffff, #F1ECEF);
+            linear-gradient(145deg, #21151D, #100D11 75%);
           box-shadow:
-            0 12px 40px rgba(53,21,37,.045),
-            inset 0 1px 0 rgba(255,255,255,.9);
+            0 18px 50px rgba(53,21,37,.16),
+            inset 0 1px 0 rgba(255,255,255,.06);
         }
 
         .particle-canvas {
@@ -765,7 +761,7 @@ export function AboutSection() {
           align-items: center;
           justify-content: center;
           gap: 9px;
-          color: rgba(53,21,37,.55);
+          color: rgba(255,255,255,.55);
           font-size: 9px;
           font-weight: 700;
           letter-spacing: 2.3px;
@@ -809,7 +805,7 @@ export function AboutSection() {
 
         .finish-eyebrow {
           margin-bottom: 8px;
-          color: #A52D50;
+          color: #D49AAA;
           font-size: 8px;
           font-weight: 700;
           letter-spacing: 2.8px;
@@ -818,12 +814,12 @@ export function AboutSection() {
 
         .particle-finish-message h3 {
           max-width: 420px;
-          color: #351525;
+          color: rgba(255,255,255,.94);
           font-size: clamp(13px, 2vw, 18px);
           font-weight: 700;
           line-height: 1.5;
           letter-spacing: 1px;
-          text-shadow: 0 0 22px rgba(165,45,80,.08);
+          text-shadow: 0 0 22px rgba(215,122,150,.2);
         }
 
         .finish-underline {
@@ -845,7 +841,7 @@ export function AboutSection() {
 
         .particle-finish-message p {
           margin-top: 9px;
-          color: rgba(53,21,37,.55);
+          color: rgba(255,255,255,.5);
           font-size: 9px;
           letter-spacing: .35px;
           animation: finishTextReveal .8s ease .55s both;
