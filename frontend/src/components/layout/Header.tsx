@@ -24,6 +24,8 @@ export function Header() {
   const [activeSection, setActiveSection] = useState("home");
   const [isScrolled, setIsScrolled] = useState(false);
 
+  const burgundy = "#A52D50";
+
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
@@ -103,7 +105,7 @@ export function Header() {
           className="group flex shrink-0 items-center gap-3"
         >
           <span className="text-[30px] font-black tracking-[-2px] text-white transition-transform duration-300 group-hover:scale-[1.04]">
-            SS<span className="text-blue-500">.</span>
+            SS<span style={{ color: burgundy }}>.</span>
           </span>
 
           <span className="hidden border-l border-white/15 pl-3 text-[11px] font-semibold uppercase tracking-[2.5px] text-white/45 sm:block">
@@ -128,28 +130,37 @@ export function Header() {
                     ? "text-white"
                     : "text-white/55 hover:text-white"
                 }`}
+                style={{
+                  ["--menu-accent" as string]: burgundy,
+                }}
               >
-                {item.label}
+                <span className="transition-colors duration-300 group-hover:text-[var(--menu-accent)]">
+                  {item.label}
+                </span>
 
                 {item.external && (
                   <ArrowUpRight
                     size={13}
                     strokeWidth={1.8}
-                    className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    className="transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--menu-accent)]"
                   />
                 )}
 
                 {!item.external && (
                   <>
                     <span
-                      className={`absolute -bottom-0.5 left-0 h-[2px] rounded-full bg-blue-500 transition-all duration-300 ${
+                      className={`absolute -bottom-0.5 left-0 h-[2px] rounded-full transition-all duration-300 ${
                         isActive
                           ? "w-full"
                           : "w-0 group-hover:w-full"
                       }`}
+                      style={{ backgroundColor: burgundy }}
                     />
                     {isActive && (
-                      <span className="absolute -bottom-0.5 left-1/2 h-2 w-8 -translate-x-1/2 rounded-full bg-blue-500/30 blur-md" />
+                      <span
+                        className="absolute -bottom-0.5 left-1/2 h-2 w-8 -translate-x-1/2 rounded-full blur-md"
+                        style={{ backgroundColor: `${burgundy}70` }}
+                      />
                     )}
                   </>
                 )}
@@ -169,13 +180,13 @@ export function Header() {
 
           <Link
             href="#contact"
-            className="group relative flex items-center gap-2 overflow-hidden rounded-full border border-white/20 bg-white px-5 py-3 text-[12px] font-bold tracking-wide text-black shadow-[0_4px_20px_rgba(255,255,255,0.06)] transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-400 hover:bg-blue-500 hover:text-white hover:shadow-[0_6px_24px_rgba(37,99,235,0.25)]"
+            className="group relative flex items-center gap-2 overflow-hidden rounded-full border border-white/20 bg-white px-5 py-3 text-[12px] font-bold tracking-wide text-black shadow-[0_4px_20px_rgba(255,255,255,0.06)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#A52D50] hover:bg-transparent hover:text-[#D77A96] hover:shadow-[0_6px_24px_rgba(165,45,80,0.16)]"
           >
-            <span className="relative z-10">Let's Talk</span>
+            <span>Let's Talk</span>
 
             <ArrowUpRight
               size={15}
-              className="relative z-10 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
             />
           </Link>
         </div>
@@ -187,7 +198,7 @@ export function Header() {
           aria-label={isMenuOpen ? "Close menu" : "Open menu"}
           aria-expanded={isMenuOpen}
           aria-controls="mobile-navigation"
-          className="relative z-[60] flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-white transition-all duration-300 hover:border-blue-400/50 hover:bg-white/10 md:hidden"
+          className="relative z-[60] flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-white transition-all duration-300 hover:border-[#A52D50]/70 hover:text-[#D77A96] hover:bg-white/10 md:hidden"
         >
           {isMenuOpen ? <X size={21} /> : <Menu size={21} />}
         </button>
@@ -205,7 +216,10 @@ export function Header() {
       >
         <div className="flex h-full flex-col justify-center overflow-y-auto px-8 pb-10 pt-24 sm:px-14">
 
-          <p className="mb-8 text-[10px] font-bold uppercase tracking-[4px] text-blue-400">
+          <p
+            className="mb-8 text-[10px] font-bold uppercase tracking-[4px]"
+            style={{ color: "#D77A96" }}
+          >
             Navigation
           </p>
 
@@ -231,11 +245,13 @@ export function Header() {
                     transitionDelay: isMenuOpen ? `${index * 45}ms` : "0ms",
                   }}
                 >
-                  <span>{item.label}</span>
+                  <span className="transition-colors duration-300 group-hover:text-[#D77A96]">
+                    {item.label}
+                  </span>
 
                   <ArrowUpRight
                     size={20}
-                    className="text-white/30 transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-blue-400"
+                    className="text-white/30 transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#A52D50]"
                   />
                 </Link>
               );
@@ -257,10 +273,13 @@ export function Header() {
               href="#contact"
               onClick={closeMenu}
               tabIndex={isMenuOpen ? 0 : -1}
-              className="flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-bold text-black transition-all duration-300"
+              className="group flex items-center gap-2 rounded-full border border-white/20 bg-white px-5 py-3 text-sm font-bold text-black transition-all duration-300 hover:border-[#A52D50] hover:bg-transparent hover:text-[#D77A96]"
             >
               Let's Talk
-              <ArrowUpRight size={16} />
+              <ArrowUpRight
+                size={16}
+                className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              />
             </Link>
           </div>
 
