@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { ArrowDown, ArrowUpRight, Sparkles } from "lucide-react";
 
-type Theme = "burgundy" | "blue";
+type Theme = "burgundy" | "black";
 
 const themes = {
   burgundy: {
@@ -15,22 +15,22 @@ const themes = {
     background: "#10080D",
     accent: "#E5A18B",
     secondary: "#A52D50",
-    glow: "rgba(173, 40, 72, 0.30)",
-    ring: "rgba(235, 153, 133, 0.72)",
-    smoke: "rgba(153, 35, 65, 0.26)",
+    glow: "rgba(173, 40, 72, 0.34)",
+    ring: "rgba(235, 153, 133, 0.78)",
+    smoke: "rgba(153, 35, 65, 0.32)",
     description: "Warm tones. Bold ideas. Timeless creativity.",
   },
-  blue: {
-    image: "/images/portrait-blue.png",
-    label: "BLUE EDITION",
+  black: {
+    image: "/images/portrait-black.png",
+    label: "BLACK EDITION",
     number: "02",
-    background: "#050B17",
-    accent: "#38AFFF",
+    background: "#050B12",
+    accent: "#55C8FF",
     secondary: "#0878FF",
     glow: "rgba(0, 112, 255, 0.34)",
-    ring: "rgba(50, 166, 255, 0.88)",
-    smoke: "rgba(0, 100, 255, 0.25)",
-    description: "Cool tones. Clear vision. Limitless creativity.",
+    ring: "rgba(80, 190, 255, 0.85)",
+    smoke: "rgba(0, 100, 255, 0.28)",
+    description: "Dark tones. Sharp vision. Limitless creativity.",
   },
 };
 
@@ -47,13 +47,12 @@ const particles = [
 
 export function HeroSection() {
   const [activeTheme, setActiveTheme] = useState<Theme>("burgundy");
-
   const current = themes[activeTheme];
 
   useEffect(() => {
     const interval = window.setInterval(() => {
       setActiveTheme((previous) =>
-        previous === "burgundy" ? "blue" : "burgundy"
+        previous === "burgundy" ? "black" : "burgundy"
       );
     }, 7000);
 
@@ -69,63 +68,218 @@ export function HeroSection() {
         transition: "background-color 1200ms ease",
       }}
     >
-      {/* CINEMATIC ANIMATION STYLES */}
       <style jsx global>{`
+        /* =========================================
+           SMOKE ANIMATIONS
+        ========================================= */
+
         @keyframes smokeFlowOne {
-          0%, 100% {
-            translate: -5% 2%;
-            scale: 1 1;
-            opacity: 0.55;
+          0% {
+            transform: translate3d(-8%, 12%, 0) rotate(-8deg) scale(0.9, 0.85);
+            opacity: 0.25;
           }
-          50% {
-            translate: 7% -5%;
-            scale: 1.2 0.85;
-            opacity: 0.95;
+          35% {
+            opacity: 0.8;
+          }
+          65% {
+            transform: translate3d(8%, -12%, 0) rotate(8deg) scale(1.15, 1.1);
+            opacity: 0.65;
+          }
+          100% {
+            transform: translate3d(-8%, -25%, 0) rotate(-5deg) scale(0.95, 1.2);
+            opacity: 0.2;
           }
         }
 
         @keyframes smokeFlowTwo {
-          0%, 100% {
-            translate: 5% 0%;
-            scale: 1.1 1;
-            opacity: 0.4;
+          0% {
+            transform: translate3d(10%, 15%, 0) rotate(12deg) scale(1, 0.9);
+            opacity: 0.2;
           }
-          50% {
-            translate: -8% -7%;
-            scale: 0.85 1.2;
-            opacity: 0.85;
+          40% {
+            opacity: 0.75;
+          }
+          70% {
+            transform: translate3d(-12%, -12%, 0) rotate(-10deg) scale(0.85, 1.2);
+            opacity: 0.7;
+          }
+          100% {
+            transform: translate3d(5%, -28%, 0) rotate(8deg) scale(1.15, 0.9);
+            opacity: 0.15;
           }
         }
 
         @keyframes smokeFlowThree {
-          0%, 100% {
-            translate: 0% 5%;
-            scale: 1;
-            opacity: 0.3;
+          0% {
+            transform: translate3d(0, 18%, 0) scale(0.85, 0.9);
+            opacity: 0.15;
           }
-          50% {
-            translate: 8% -6%;
-            scale: 1.25;
-            opacity: 0.7;
+          45% {
+            transform: translate3d(-8%, -5%, 0) scale(1.2, 1.15);
+            opacity: 0.65;
+          }
+          100% {
+            transform: translate3d(12%, -30%, 0) scale(1.35, 0.85);
+            opacity: 0.1;
           }
         }
 
+        @keyframes smokeWispLeft {
+          0% {
+            transform: translate3d(-25px, 45px, 0) rotate(-15deg) scale(0.7, 0.8);
+            opacity: 0;
+          }
+          25% {
+            opacity: 0.65;
+          }
+          60% {
+            transform: translate3d(20px, -35px, 0) rotate(12deg) scale(1.2, 1.35);
+            opacity: 0.5;
+          }
+          100% {
+            transform: translate3d(55px, -125px, 0) rotate(25deg) scale(0.85, 1.5);
+            opacity: 0;
+          }
+        }
+
+        @keyframes smokeWispRight {
+          0% {
+            transform: translate3d(25px, 55px, 0) rotate(15deg) scale(0.8, 0.7);
+            opacity: 0;
+          }
+          30% {
+            opacity: 0.7;
+          }
+          65% {
+            transform: translate3d(-30px, -30px, 0) rotate(-12deg) scale(1.25, 1.3);
+            opacity: 0.55;
+          }
+          100% {
+            transform: translate3d(-65px, -140px, 0) rotate(-25deg) scale(0.9, 1.5);
+            opacity: 0;
+          }
+        }
+
+        @keyframes smokeWispCenter {
+          0% {
+            transform: translate3d(0, 35px, 0) scale(0.65, 0.8);
+            opacity: 0;
+          }
+          35% {
+            opacity: 0.55;
+          }
+          70% {
+            transform: translate3d(35px, -55px, 0) scale(1.3, 1.25);
+            opacity: 0.45;
+          }
+          100% {
+            transform: translate3d(-20px, -145px, 0) scale(0.9, 1.5);
+            opacity: 0;
+          }
+        }
+
+        @keyframes smokeCurl {
+          0% {
+            transform: translate3d(0, 30px, 0) rotate(0deg) scale(0.8);
+            opacity: 0;
+          }
+          30% {
+            opacity: 0.55;
+          }
+          60% {
+            transform: translate3d(35px, -35px, 0) rotate(30deg) scale(1.25);
+            opacity: 0.4;
+          }
+          100% {
+            transform: translate3d(-20px, -105px, 0) rotate(-20deg) scale(0.7);
+            opacity: 0;
+          }
+        }
+
+        /* =========================================
+           SMOKE LAYERS
+        ========================================= */
+
+        .hero-smoke {
+          position: absolute;
+          pointer-events: none;
+          border-radius: 50%;
+          mix-blend-mode: screen;
+          will-change: transform, opacity;
+          transform-origin: center;
+        }
+
+        .hero-smoke-one {
+          left: -12%;
+          top: 30%;
+          width: 125%;
+          height: 58%;
+          filter: url(#smoke-turbulence);
+          animation: smokeFlowOne 10s ease-in-out infinite alternate;
+        }
+
+        .hero-smoke-two {
+          left: 5%;
+          top: 38%;
+          width: 115%;
+          height: 55%;
+          filter: blur(19px) url(#smoke-turbulence);
+          animation: smokeFlowTwo 13s ease-in-out infinite alternate;
+        }
+
+        .hero-smoke-three {
+          left: -5%;
+          top: 15%;
+          width: 115%;
+          height: 50%;
+          filter: blur(24px);
+          animation: smokeFlowThree 15s ease-in-out infinite alternate;
+        }
+
+        /* Individual smoke trails */
+        .hero-smoke-wisp {
+          position: absolute;
+          pointer-events: none;
+          width: 38%;
+          height: 42%;
+          border-radius: 50%;
+          mix-blend-mode: screen;
+          filter: blur(13px);
+          will-change: transform, opacity;
+        }
+
+        .hero-smoke-wisp-left {
+          animation: smokeWispLeft 8s ease-in-out infinite;
+        }
+
+        .hero-smoke-wisp-right {
+          animation: smokeWispRight 9s ease-in-out infinite;
+        }
+
+        .hero-smoke-wisp-center {
+          animation: smokeWispCenter 10s ease-in-out infinite;
+        }
+
+        .hero-smoke-curl {
+          position: absolute;
+          width: 24%;
+          height: 35%;
+          border-radius: 50%;
+          pointer-events: none;
+          mix-blend-mode: screen;
+          filter: blur(11px);
+          animation: smokeCurl 7s ease-in-out infinite;
+        }
+
+        /* Rings and floating elements */
         @keyframes orbitSpin {
-          from {
-            rotate: 0deg;
-          }
-          to {
-            rotate: 360deg;
-          }
+          from { rotate: 0deg; }
+          to { rotate: 360deg; }
         }
 
         @keyframes orbitSpinReverse {
-          from {
-            rotate: 360deg;
-          }
-          to {
-            rotate: 0deg;
-          }
+          from { rotate: 360deg; }
+          to { rotate: 0deg; }
         }
 
         @keyframes techFloat {
@@ -150,41 +304,6 @@ export function HeroSection() {
           }
         }
 
-        .hero-smoke {
-          position: absolute;
-          border-radius: 50%;
-          pointer-events: none;
-          filter: blur(42px);
-          mix-blend-mode: screen;
-          will-change: translate, scale, opacity;
-        }
-
-        .hero-smoke-one {
-          left: -12%;
-          top: 35%;
-          width: 125%;
-          height: 48%;
-          animation: smokeFlowOne 9s ease-in-out infinite;
-        }
-
-        .hero-smoke-two {
-          left: 12%;
-          top: 48%;
-          width: 105%;
-          height: 40%;
-          filter: blur(55px);
-          animation: smokeFlowTwo 12s ease-in-out infinite;
-        }
-
-        .hero-smoke-three {
-          left: 5%;
-          top: 20%;
-          width: 110%;
-          height: 35%;
-          filter: blur(60px);
-          animation: smokeFlowThree 11s ease-in-out infinite;
-        }
-
         .hero-orbit-spin {
           animation: orbitSpin 22s linear infinite;
           transform-origin: center;
@@ -207,6 +326,8 @@ export function HeroSection() {
 
         @media (prefers-reduced-motion: reduce) {
           .hero-smoke,
+          .hero-smoke-wisp,
+          .hero-smoke-curl,
           .hero-orbit-spin,
           .hero-orbit-reverse,
           .hero-tech-float,
@@ -215,6 +336,29 @@ export function HeroSection() {
           }
         }
       `}</style>
+
+      {/* SVG SMOKE TEXTURE FILTER */}
+      <svg
+        className="pointer-events-none absolute h-0 w-0"
+        aria-hidden="true"
+      >
+        <filter id="smoke-turbulence" x="-30%" y="-30%" width="160%" height="160%">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.012 0.025"
+            numOctaves="3"
+            seed="8"
+            result="noise"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="noise"
+            scale="42"
+            xChannelSelector="R"
+            yChannelSelector="G"
+          />
+        </filter>
+      </svg>
 
       {/* BACKGROUND */}
       <div className="pointer-events-none absolute inset-0">
@@ -239,10 +383,8 @@ export function HeroSection() {
           style={{ backgroundColor: current.smoke }}
         />
 
-        {/* Background grid */}
         <div className="absolute inset-0 opacity-[0.035] [background-image:linear-gradient(rgba(255,255,255,0.5)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.5)_1px,transparent_1px)] [background-size:65px_65px]" />
 
-        {/* Particles */}
         {particles.map((particle, index) => (
           <span
             key={index}
@@ -266,8 +408,6 @@ export function HeroSection() {
 
         {/* LEFT CONTENT */}
         <div className="relative z-20 order-2 pb-8 pt-5 lg:order-1 lg:py-16">
-
-          {/* Availability */}
           <div className="mb-9 inline-flex items-center gap-3 rounded-full border border-white/20 bg-black/25 px-4 py-2.5 backdrop-blur-xl">
             <span className="relative flex h-2.5 w-2.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
@@ -278,7 +418,6 @@ export function HeroSection() {
             </span>
           </div>
 
-          {/* Intro */}
           <div className="mb-7 flex items-center gap-4">
             <span
               className="h-[2px] w-12 transition-colors duration-1000"
@@ -292,7 +431,6 @@ export function HeroSection() {
             </p>
           </div>
 
-          {/* Heading */}
           <h1 className="max-w-[720px] text-[clamp(3.5rem,6.7vw,6.8rem)] font-bold leading-[0.91] tracking-[-0.065em]">
             <span className="block">Building</span>
             <span className="block text-white/65">Digital</span>
@@ -307,14 +445,12 @@ export function HeroSection() {
             </span>
           </h1>
 
-          {/* Description */}
           <p className="mt-8 max-w-[510px] text-sm leading-7 text-zinc-400 sm:text-base sm:leading-8">
             I'm a software engineer and creative web developer
             focused on building exceptional digital products
             through thoughtful design and modern technology.
           </p>
 
-          {/* CTA */}
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <a
               href="#projects"
@@ -335,7 +471,6 @@ export function HeroSection() {
             </a>
           </div>
 
-          {/* Social Links */}
           <div className="mt-14 flex flex-wrap items-center gap-6">
             <a
               href="https://github.com/siamsheikh7"
@@ -376,54 +511,146 @@ export function HeroSection() {
         {/* RIGHT PORTRAIT */}
         <div className="relative order-1 mx-auto h-[470px] w-full max-w-[690px] sm:h-[590px] lg:order-2 lg:h-[min(760px,calc(100svh-100px))]">
 
-          {/* MAIN ATMOSPHERE */}
+          {/* ATMOSPHERE */}
           <div
             className="absolute left-1/2 top-[48%] h-[70%] w-[80%] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[95px] transition-all duration-1000"
             style={{ backgroundColor: current.glow }}
           />
 
-          {/* CINEMATIC SMOKE LAYERS */}
+          {/* =====================================
+              MOVING SMOKE SYSTEM
+          ====================================== */}
           <div className="pointer-events-none absolute inset-0 z-[5] overflow-visible">
 
-            {/* Smoke layer 1 */}
+            {/* Main textured smoke cloud */}
             <div
               className="hero-smoke hero-smoke-one"
               style={{
                 background: `
-                  radial-gradient(ellipse at 30% 50%, ${current.smoke} 0%, transparent 65%),
-                  radial-gradient(ellipse at 70% 45%, ${current.glow} 0%, transparent 65%)
+                  radial-gradient(ellipse 28% 35% at 22% 62%, ${current.accent}99 0%, transparent 100%),
+                  radial-gradient(ellipse 38% 45% at 48% 48%, ${current.secondary}BB 0%, transparent 100%),
+                  radial-gradient(ellipse 30% 38% at 78% 58%, ${current.accent}88 0%, transparent 100%),
+                  radial-gradient(ellipse 45% 35% at 55% 75%, ${current.secondary}88 0%, transparent 100%)
                 `,
               }}
             />
 
-            {/* Smoke layer 2 */}
+            {/* Secondary drifting cloud */}
             <div
               className="hero-smoke hero-smoke-two"
               style={{
                 background: `
-                  radial-gradient(ellipse at 60% 40%, ${current.glow} 0%, transparent 60%),
-                  radial-gradient(ellipse at 30% 65%, ${current.smoke} 0%, transparent 70%)
+                  radial-gradient(ellipse 32% 40% at 20% 55%, ${current.secondary}CC 0%, transparent 100%),
+                  radial-gradient(ellipse 38% 48% at 58% 45%, ${current.accent}88 0%, transparent 100%),
+                  radial-gradient(ellipse 30% 40% at 85% 60%, ${current.secondary}AA 0%, transparent 100%)
                 `,
               }}
             />
 
-            {/* Smoke layer 3 */}
+            {/* Upper smoke trail */}
             <div
               className="hero-smoke hero-smoke-three"
               style={{
                 background: `
-                  radial-gradient(ellipse at 50% 50%, ${current.smoke} 0%, transparent 65%)
+                  radial-gradient(ellipse 35% 45% at 30% 65%, ${current.accent}88 0%, transparent 100%),
+                  radial-gradient(ellipse 40% 40% at 70% 55%, ${current.secondary}99 0%, transparent 100%)
                 `,
+              }}
+            />
+
+            {/* Left rising smoke */}
+            <div
+              className="hero-smoke-wisp hero-smoke-wisp-left left-[0%] top-[42%]"
+              style={{
+                background: `
+                  radial-gradient(ellipse at 35% 65%, ${current.accent}CC 0%, ${current.secondary}77 35%, transparent 75%)
+                `,
+                animationDelay: "0s",
+              }}
+            />
+
+            {/* Left secondary smoke */}
+            <div
+              className="hero-smoke-wisp hero-smoke-wisp-left left-[12%] top-[55%]"
+              style={{
+                width: "30%",
+                height: "34%",
+                background: `
+                  radial-gradient(ellipse at 50% 60%, ${current.secondary}CC 0%, ${current.accent}55 42%, transparent 75%)
+                `,
+                animationDelay: "3s",
+              }}
+            />
+
+            {/* Right rising smoke */}
+            <div
+              className="hero-smoke-wisp hero-smoke-wisp-right right-[-2%] top-[45%]"
+              style={{
+                background: `
+                  radial-gradient(ellipse at 55% 60%, ${current.secondary}DD 0%, ${current.accent}66 40%, transparent 75%)
+                `,
+                animationDelay: "1.5s",
+              }}
+            />
+
+            {/* Right secondary smoke */}
+            <div
+              className="hero-smoke-wisp hero-smoke-wisp-right right-[8%] top-[58%]"
+              style={{
+                width: "30%",
+                height: "35%",
+                background: `
+                  radial-gradient(ellipse at 50% 55%, ${current.accent}BB 0%, ${current.secondary}66 45%, transparent 75%)
+                `,
+                animationDelay: "4.5s",
+              }}
+            />
+
+            {/* Center rising smoke */}
+            <div
+              className="hero-smoke-wisp hero-smoke-wisp-center left-[36%] top-[25%]"
+              style={{
+                width: "32%",
+                height: "40%",
+                background: `
+                  radial-gradient(ellipse at 50% 60%, ${current.accent}99 0%, ${current.secondary}77 40%, transparent 75%)
+                `,
+                animationDelay: "2s",
+              }}
+            />
+
+            {/* Floating smoke curls */}
+            <div
+              className="hero-smoke-curl left-[22%] top-[35%]"
+              style={{
+                background: `radial-gradient(ellipse, ${current.accent}AA 0%, ${current.secondary}55 45%, transparent 75%)`,
+                animationDelay: "1s",
+              }}
+            />
+
+            <div
+              className="hero-smoke-curl right-[18%] top-[38%]"
+              style={{
+                background: `radial-gradient(ellipse, ${current.secondary}CC 0%, ${current.accent}55 45%, transparent 75%)`,
+                animationDelay: "3.5s",
+              }}
+            />
+
+            <div
+              className="hero-smoke-curl left-[42%] top-[62%]"
+              style={{
+                background: `radial-gradient(ellipse, ${current.accent}99 0%, ${current.secondary}55 45%, transparent 75%)`,
+                animationDelay: "5s",
               }}
             />
           </div>
 
-          {/* OUTER CIRCULAR RING */}
+          {/* OUTER CIRCULAR FRAME */}
           <div
-            className="absolute left-1/2 top-[45%] z-[6] h-[78%] w-[90%] -translate-x-1/2 -translate-y-1/2 rounded-full border transition-all duration-1000"
+            className="absolute left-1/2 top-[45%] z-[6] aspect-square w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full border transition-all duration-1000"
             style={{
               borderColor: current.ring,
-              opacity: 0.55,
+              opacity: 0.65,
               boxShadow: `
                 0 0 18px ${current.glow},
                 0 0 45px ${current.glow},
@@ -432,17 +659,18 @@ export function HeroSection() {
             }}
           />
 
-          {/* INNER CIRCULAR RING */}
+          {/* SECOND CIRCULAR FRAME */}
           <div
-            className="absolute left-1/2 top-[45%] z-[6] h-[65%] w-[75%] -translate-x-1/2 -translate-y-1/2 rounded-full border transition-all duration-1000"
+            className="absolute left-1/2 top-[45%] z-[6] aspect-square w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full border transition-all duration-1000"
             style={{
               borderColor: current.ring,
-              opacity: 0.25,
+              opacity: 0.3,
+              boxShadow: `inset 0 0 25px ${current.glow}`,
             }}
           />
 
-          {/* FIRST ROTATING DEVELOPER ORBIT */}
-          <div className="absolute left-1/2 top-[47%] z-[8] h-[34%] w-[116%] -translate-x-1/2 -translate-y-1/2 rotate-[-20deg]">
+          {/* ROTATING ORBIT */}
+          <div className="absolute left-1/2 top-[45%] z-[8] h-[34%] w-[116%] -translate-x-1/2 -translate-y-1/2 rotate-[-20deg]">
             <div
               className="hero-orbit-spin absolute inset-0 rounded-[50%] border"
               style={{
@@ -451,7 +679,6 @@ export function HeroSection() {
                 opacity: 0.85,
               }}
             >
-              {/* Orbit light */}
               <span
                 className="hero-orbit-pulse absolute -right-1 top-1/2 h-3 w-3 -translate-y-1/2 rounded-full"
                 style={{
@@ -459,7 +686,6 @@ export function HeroSection() {
                   boxShadow: `0 0 12px 4px ${current.accent}, 0 0 35px ${current.accent}`,
                 }}
               />
-
               <span
                 className="absolute left-[15%] top-[10%] h-2 w-2 rounded-full"
                 style={{
@@ -470,7 +696,7 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* SECOND DIAGONAL ORBIT */}
+          {/* SECOND ORBIT */}
           <div className="absolute left-1/2 top-[45%] z-[7] h-[30%] w-[112%] -translate-x-1/2 -translate-y-1/2 rotate-[55deg]">
             <div
               className="hero-orbit-reverse absolute inset-0 rounded-[50%] border"
@@ -490,7 +716,7 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* DEVELOPER ELEMENT - CODE SYMBOL */}
+          {/* CODE ELEMENT */}
           <div className="hero-tech-float absolute left-[7%] top-[25%] z-[12] hidden sm:block">
             <div
               className="rounded-xl border px-3 py-2 backdrop-blur-xl"
@@ -509,7 +735,7 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* DEVELOPER ELEMENT - BRACES */}
+          {/* BRACES ELEMENT */}
           <div className="hero-tech-float absolute right-[8%] top-[32%] z-[12] hidden sm:block [animation-delay:1s]">
             <div
               className="rounded-xl border px-3 py-2 backdrop-blur-xl"
@@ -528,7 +754,31 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* SMALL DEVELOPMENT LABEL */}
+          {/* TERMINAL ELEMENT */}
+          <div className="hero-tech-float absolute bottom-[24%] left-[4%] z-[12] hidden sm:block [animation-delay:1.8s]">
+            <div
+              className="rounded-lg border px-3 py-2 backdrop-blur-xl"
+              style={{
+                borderColor: `${current.accent}44`,
+                backgroundColor: `${current.background}CC`,
+                boxShadow: `0 0 25px ${current.glow}`,
+              }}
+            >
+              <div className="mb-1 flex gap-1">
+                <span className="h-1.5 w-1.5 rounded-full bg-red-400" />
+                <span className="h-1.5 w-1.5 rounded-full bg-yellow-400" />
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              </div>
+              <span
+                className="font-mono text-[9px]"
+                style={{ color: current.accent }}
+              >
+                npm run build
+              </span>
+            </div>
+          </div>
+
+          {/* DEVELOPER LABEL */}
           <div className="absolute left-[3%] top-[62%] z-[12] hidden items-center gap-2 sm:flex">
             <span
               className="h-1.5 w-1.5 rounded-full"
@@ -545,15 +795,15 @@ export function HeroSection() {
             </span>
           </div>
 
-          {/* PORTRAIT IMAGES */}
-          <div className="absolute inset-0 z-10">
+          {/* CIRCULAR PORTRAIT CLIP AREA */}
+          <div className="absolute left-1/2 top-[45%] z-10 aspect-square w-[66%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full border border-white/10 bg-black/10 shadow-[0_0_55px_rgba(0,0,0,0.35)]">
 
-            {/* Burgundy portrait - unchanged */}
+            {/* BURGUNDY IMAGE */}
             <div
               className={`absolute inset-0 transition-all duration-[1300ms] ease-in-out ${
                 activeTheme === "burgundy"
-                  ? "translate-y-0 scale-100 opacity-100"
-                  : "translate-y-3 scale-[0.97] opacity-0"
+                  ? "scale-100 opacity-100"
+                  : "scale-110 opacity-0"
               }`}
             >
               <Image
@@ -561,37 +811,38 @@ export function HeroSection() {
                 alt="Siam Sheikh wearing a burgundy T-shirt"
                 fill
                 priority
-                sizes="(max-width: 768px) 100vw, 55vw"
-                className="object-contain object-bottom"
+                sizes="(max-width: 768px) 70vw, 40vw"
+                className="object-cover object-top"
               />
             </div>
 
-            {/* Blue portrait - unchanged */}
+            {/* BLACK T-SHIRT IMAGE */}
             <div
               className={`absolute inset-0 transition-all duration-[1300ms] ease-in-out ${
-                activeTheme === "blue"
-                  ? "-translate-y-5 scale-[1.09] opacity-100"
-                  : "translate-y-3 scale-[1.03] opacity-0"
+                activeTheme === "black"
+                  ? "scale-100 opacity-100"
+                  : "scale-110 opacity-0"
               }`}
             >
               <Image
-                src={themes.blue.image}
-                alt="Siam Sheikh wearing a blue outfit and scarf"
+                src={themes.black.image}
+                alt="Siam Sheikh wearing a black T-shirt"
                 fill
                 priority
-                sizes="(max-width: 768px) 100vw, 55vw"
-                className="object-contain object-bottom"
+                sizes="(max-width: 768px) 70vw, 40vw"
+                className="object-cover object-top"
               />
             </div>
-          </div>
 
-          {/* BOTTOM PORTRAIT FADE */}
-          <div
-            className="pointer-events-none absolute bottom-0 left-0 z-10 h-[18%] w-full transition-all duration-1000"
-            style={{
-              background: `linear-gradient(to top, ${current.background} 0%, transparent 100%)`,
-            }}
-          />
+            {/* IMAGE INNER LIGHT */}
+            <div
+              className="pointer-events-none absolute inset-0 rounded-full"
+              style={{
+                boxShadow: `inset 0 0 45px ${current.glow}`,
+                background: `linear-gradient(145deg, ${current.glow}, transparent 55%)`,
+              }}
+            />
+          </div>
 
           {/* PORTRAIT INFORMATION */}
           <div className="absolute bottom-4 right-1 z-20 flex items-end gap-4 sm:bottom-8 sm:right-2">
@@ -599,11 +850,9 @@ export function HeroSection() {
               <p className="mb-2 text-[9px] tracking-[0.28em] text-white/65 sm:text-[10px]">
                 PORTRAIT COLLECTION
               </p>
-
               <p className="text-sm font-bold tracking-[0.16em] text-white sm:text-base">
                 {current.label}
               </p>
-
               <p className="mt-1 max-w-[190px] text-[10px] text-white/65 sm:text-xs">
                 {current.description}
               </p>
@@ -634,15 +883,15 @@ export function HeroSection() {
 
             <button
               type="button"
-              onClick={() => setActiveTheme("blue")}
-              aria-label="Blue theme"
-              aria-pressed={activeTheme === "blue"}
+              onClick={() => setActiveTheme("black")}
+              aria-label="Black theme"
+              aria-pressed={activeTheme === "black"}
               className={`h-5 w-5 rounded-full border-2 transition-all duration-300 ${
-                activeTheme === "blue"
+                activeTheme === "black"
                   ? "scale-125 border-white shadow-[0_0_15px_rgba(40,160,255,0.8)]"
                   : "border-white/30 opacity-60 hover:opacity-100"
               }`}
-              style={{ backgroundColor: "#0878FF" }}
+              style={{ backgroundColor: "#111827" }}
             />
           </div>
 
