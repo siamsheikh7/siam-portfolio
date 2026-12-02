@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -9,6 +10,10 @@ import {
   Layers3,
   Sparkles,
 } from "lucide-react";
+
+// =============================================
+// TECHNOLOGIES — 4 ICONS, 2 PHASES
+// =============================================
 
 const technologyPairs = [
   [
@@ -31,36 +36,6 @@ const technologyPairs = [
       icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg",
     },
   ],
-  [
-    {
-      name: "Node.js",
-      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
-    },
-    {
-      name: "Express.js",
-      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg",
-    },
-  ],
-  [
-    {
-      name: "MongoDB",
-      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg",
-    },
-    {
-      name: "PostgreSQL",
-      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg",
-    },
-  ],
-  [
-    {
-      name: "Git",
-      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
-    },
-    {
-      name: "Figma",
-      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg",
-    },
-  ],
 ];
 
 const stats = [
@@ -70,20 +45,16 @@ const stats = [
     description: "Building for the web",
   },
   {
-    value: "Multiple",
+    value: "41+",
     label: "Projects Completed",
     description: "Ideas turned into products",
   },
   {
-    value: "Full-stack",
+    value: "26+",
     label: "Development",
     description: "Frontend to backend",
   },
-  {
-    value: "Modern",
-    label: "Technologies",
-    description: "Always learning & evolving",
-  },
+ 
 ];
 
 type MarbleParticle = {
@@ -102,60 +73,145 @@ type MarbleParticle = {
   formed: boolean;
 };
 
+// =============================================
+// TECHNOLOGY PARTICLE ANIMATION
+// =============================================
+
 function TechnologyParticleAnimation() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [activeStage, setActiveStage] = useState(0);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    const ctx = canvas?.getContext("2d");
+
+    const ctx = canvas?.getContext("2d", {
+      alpha: true,
+    });
 
     if (!canvas || !ctx) return;
 
     let width = 0;
     let height = 0;
-    let animationFrame = 0;
-    let startTime = 0;
-    let currentStage = -1;
-    let particles: MarbleParticle[] = [];
-    let disposed = false;
 
-    const STAGE_DURATION = 5200;
+    let animationFrame = 0;
+    let currentStage = -1;
+
+    let particles: MarbleParticle[] = [];
+    let imagesCache: HTMLImageElement[] = [];
+
+    let disposed = false;
+    let isVisible = false;
+    let isFinished = false;
+    let imagesReady = false;
+
+    let elapsedBeforePause = 0;
+    let runStartedAt = 0;
+
+    let backgroundGlow: CanvasGradient | null = null;
+
+    // =========================================
+    // ANIMATION SETTINGS
+    // =========================================
+
+    const TOTAL_STAGES = 2;
+
+    // Each phase gets 8.5 seconds.
+    const STAGE_DURATION = 8500;
+
+    // Icons remain visible before particles fall.
     const ICON_HOLD = 1300;
+
+    const MAX_PARTICLES = 1600;
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+
+    // =========================================
+    // CANVAS RESIZE
+    // =========================================
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      if (!rect.width || !rect.height) return;
 
       width = rect.width;
       height = rect.height;
 
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
+      const dpr = Math.min(
+        window.devicePixelRatio || 1,
+        1.5
+      );
+
+      const canvasWidth = Math.round(width * dpr);
+      const canvasHeight = Math.round(height * dpr);
+
+      if (
+        canvas.width !== canvasWidth ||
+        canvas.height !== canvasHeight
+      ) {
+        canvas.width = canvasWidth;
+        canvas.height = canvasHeight;
+      }
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      backgroundGlow = ctx.createRadialGradient(
+        width / 2,
+        height * 0.38,
+        5,
+        width / 2,
+        height * 0.38,
+        width * 0.55
+      );
+
+      backgroundGlow.addColorStop(
+        0,
+        "rgba(165,45,80,0.08)"
+      );
+
+      backgroundGlow.addColorStop(
+        1,
+        "rgba(165,45,80,0)"
+      );
     };
 
     resize();
 
-    const observer = new ResizeObserver(resize);
-    observer.observe(canvas);
+    const resizeObserver = new ResizeObserver(resize);
+
+    resizeObserver.observe(canvas);
+
+    // =========================================
+    // IMAGE LOADING
+    // =========================================
 
     const loadImage = (src: string) =>
       new Promise<HTMLImageElement>((resolve) => {
         const image = new Image();
+
         image.crossOrigin = "anonymous";
+
         image.onload = () => resolve(image);
         image.onerror = () => resolve(image);
+
         image.src = src;
       });
 
-    const imagePromises = technologyPairs.flat().map((tech) =>
-      loadImage(tech.icon)
-    );
+    const imagePromises = technologyPairs
+      .flat()
+      .map((tech) => loadImage(tech.icon));
 
-    const createWebsiteTargets = (stage: number) => {
+    // =========================================
+    // FULL WEBSITE DESIGN
+    // =========================================
+
+    const createWebsiteTargets = (
+      half: "top" | "bottom"
+    ) => {
       const offscreen = document.createElement("canvas");
+
       const offCtx = offscreen.getContext("2d", {
         willReadFrequently: true,
       });
@@ -168,80 +224,139 @@ function TechnologyParticleAnimation() {
       offscreen.width = w;
       offscreen.height = h;
 
+      // Website browser frame.
       offCtx.lineWidth = 2;
       offCtx.strokeStyle = "#A52D50";
 
-      if (stage === 0) {
-        offCtx.strokeRect(4, 4, 292, 172);
+      offCtx.strokeRect(4, 4, 292, 172);
 
-        offCtx.fillStyle = "#A52D50";
-        offCtx.fillRect(5, 5, 290, 19);
+      // Browser header.
+      offCtx.fillStyle = "#A52D50";
+      offCtx.fillRect(5, 5, 290, 19);
 
-        for (let i = 0; i < 3; i++) {
-          offCtx.beginPath();
-          offCtx.arc(16 + i * 12, 14, 2.5, 0, Math.PI * 2);
-          offCtx.fillStyle = "#F5F5F5";
-          offCtx.fill();
-        }
-
-        offCtx.fillStyle = "#D49AAA";
-        offCtx.fillRect(24, 48, 105, 7);
-        offCtx.fillRect(24, 64, 145, 4);
-        offCtx.fillRect(24, 76, 115, 4);
-
-        offCtx.fillStyle = "#A52D50";
-        offCtx.fillRect(24, 94, 58, 16);
-
-        offCtx.strokeStyle = "#A52D50";
-        offCtx.strokeRect(203, 42, 68, 68);
-
-        offCtx.fillStyle = "#D49AAA";
-        offCtx.fillRect(215, 54, 44, 44);
-      }
-
-      if (stage === 1) {
-        offCtx.fillStyle = "#D49AAA";
-        offCtx.fillRect(24, 124, 105, 4);
-
-        for (let i = 0; i < 3; i++) {
-          const x = 24 + i * 88;
-
-          offCtx.strokeStyle = "#A52D50";
-          offCtx.strokeRect(x, 136, 72, 22);
-
-          offCtx.fillStyle = "#A52D50";
-          offCtx.fillRect(x + 8, 143, 20, 3);
-
-          offCtx.fillStyle = "#D49AAA";
-          offCtx.fillRect(x + 8, 151, 48, 2);
-        }
-      }
-
-      if (stage === 2) {
-        offCtx.strokeStyle = "#A52D50";
+      // Browser dots.
+      for (let i = 0; i < 3; i++) {
         offCtx.beginPath();
-        offCtx.moveTo(24, 164);
-        offCtx.lineTo(276, 164);
-        offCtx.stroke();
 
-        offCtx.fillStyle = "#A52D50";
-        offCtx.fillRect(24, 170, 45, 3);
-        offCtx.fillRect(235, 170, 41, 3);
+        offCtx.arc(
+          16 + i * 12,
+          14,
+          2.5,
+          0,
+          Math.PI * 2
+        );
+
+        offCtx.fillStyle = "#F5F5F5";
+        offCtx.fill();
       }
 
-      const imageData = offCtx.getImageData(0, 0, w, h);
+      // =======================================
+      // HERO SECTION
+      // =======================================
+
+      offCtx.fillStyle = "#D49AAA";
+
+      offCtx.fillRect(24, 37, 70, 3);
+      offCtx.fillRect(24, 49, 120, 7);
+      offCtx.fillRect(24, 62, 100, 7);
+
+      offCtx.fillStyle = "#A52D50";
+
+      offCtx.fillRect(24, 81, 58, 15);
+
+      // Hero image / visual.
+      offCtx.strokeStyle = "#A52D50";
+      offCtx.strokeRect(202, 35, 70, 64);
+
+      offCtx.fillStyle = "#D49AAA";
+      offCtx.fillRect(212, 45, 50, 44);
+
+      // Small image detail.
+      offCtx.fillStyle = "#A52D50";
+      offCtx.fillRect(220, 53, 12, 12);
+
+      offCtx.fillStyle = "#F5F5F5";
+      offCtx.fillRect(238, 73, 16, 5);
+
+      // =======================================
+      // CONTENT SECTION
+      // =======================================
+
+      offCtx.fillStyle = "#D49AAA";
+      offCtx.fillRect(24, 108, 100, 4);
+
+      // Three feature cards.
+      for (let i = 0; i < 3; i++) {
+        const x = 24 + i * 88;
+
+        offCtx.strokeStyle = "#A52D50";
+        offCtx.strokeRect(x, 120, 72, 31);
+
+        offCtx.fillStyle = "#A52D50";
+        offCtx.fillRect(x + 8, 127, 20, 3);
+
+        offCtx.fillStyle = "#D49AAA";
+        offCtx.fillRect(x + 8, 136, 48, 3);
+      }
+
+      // =======================================
+      // FOOTER SECTION
+      // =======================================
+
+      offCtx.strokeStyle = "#A52D50";
+
+      offCtx.beginPath();
+      offCtx.moveTo(24, 161);
+      offCtx.lineTo(276, 161);
+      offCtx.stroke();
+
+      offCtx.fillStyle = "#A52D50";
+
+      offCtx.fillRect(24, 168, 45, 3);
+      offCtx.fillRect(235, 168, 41, 3);
+
+      // =======================================
+      // SPLIT WEBSITE INTO TWO HALVES
+      // =======================================
+
+      const imageData = offCtx.getImageData(
+        0,
+        0,
+        w,
+        h
+      );
+
       const targets: { x: number; y: number }[] = [];
 
       const scale = Math.min(width / 340, 1.25);
-      const offsetX = width / 2 - (w * scale) / 2;
-      const offsetY = height * 0.48;
 
-      for (let y = 0; y < h; y += 2) {
-        for (let x = 0; x < w; x += 2) {
+      const offsetX = width / 2 - (w * scale) / 2;
+
+      const offsetY = height * 0.42;
+
+      const middleY = h / 2;
+
+      for (let y = 0; y < h; y += 3) {
+        for (let x = 0; x < w; x += 3) {
+          // Phase 1 builds the top 50%.
+          if (half === "top" && y >= middleY) {
+            continue;
+          }
+
+          // Phase 2 builds the bottom 50%.
+          if (half === "bottom" && y < middleY) {
+            continue;
+          }
+
           const pixel = (y * w + x) * 4;
 
-          if (imageData.data[pixel + 3] < 70) continue;
-          if (Math.random() > 0.72) continue;
+          if (imageData.data[pixel + 3] < 70) {
+            continue;
+          }
+
+          if (Math.random() > 0.82) {
+            continue;
+          }
 
           targets.push({
             x: offsetX + x * scale,
@@ -253,26 +368,48 @@ function TechnologyParticleAnimation() {
       return targets;
     };
 
+    // =========================================
+    // TECHNOLOGY ICON PARTICLES
+    // =========================================
+
     const createIconParticles = (
       images: HTMLImageElement[],
       pairIndex: number
     ) => {
       const pair = technologyPairs[pairIndex];
+
+      if (!pair) return;
+
       const iconSize = Math.min(112, width * 0.23);
 
+      // First phase targets the top half.
+      // Second phase targets the bottom half.
+      const websiteTargets = createWebsiteTargets(
+        pairIndex === 0 ? "top" : "bottom"
+      );
+
+      if (!websiteTargets.length) return;
+
       const centers = [
-        { x: width * 0.34, y: height * 0.29 },
-        { x: width * 0.66, y: height * 0.29 },
+        {
+          x: width * 0.34,
+          y: height * 0.29,
+        },
+        {
+          x: width * 0.66,
+          y: height * 0.29,
+        },
       ];
 
-      const targets = createWebsiteTargets(pairIndex % 3);
-
       pair.forEach((tech, index) => {
+        if (particles.length >= MAX_PARTICLES) return;
+
         const image = images[pairIndex * 2 + index];
 
         if (!image?.naturalWidth) return;
 
         const offscreen = document.createElement("canvas");
+
         const offCtx = offscreen.getContext("2d", {
           willReadFrequently: true,
         });
@@ -284,38 +421,71 @@ function TechnologyParticleAnimation() {
 
         try {
           offCtx.clearRect(0, 0, 100, 100);
+
           offCtx.drawImage(image, 0, 0, 100, 100);
 
-          const imageData = offCtx.getImageData(0, 0, 100, 100);
+          const imageData = offCtx.getImageData(
+            0,
+            0,
+            100,
+            100
+          );
+
           const center = centers[index];
 
-          for (let y = 0; y < 100; y += 2) {
-            for (let x = 0; x < 100; x += 2) {
+          for (let y = 0; y < 100; y += 3) {
+            if (particles.length >= MAX_PARTICLES) break;
+
+            for (let x = 0; x < 100; x += 3) {
+              if (particles.length >= MAX_PARTICLES) break;
+
               const pixel = (y * 100 + x) * 4;
-              const alpha = imageData.data[pixel + 3] / 255;
 
-              if (alpha < 0.3 || Math.random() > 0.82) continue;
+              const alpha =
+                imageData.data[pixel + 3] / 255;
 
-              const px = center.x + ((x - 50) / 100) * iconSize;
-              const py = center.y + ((y - 50) / 100) * iconSize;
+              if (
+                alpha < 0.3 ||
+                Math.random() > 0.82
+              ) {
+                continue;
+              }
+
+              const px =
+                center.x + ((x - 50) / 100) * iconSize;
+
+              const py =
+                center.y + ((y - 50) / 100) * iconSize;
 
               const target =
-                targets[Math.floor(Math.random() * targets.length)];
+                websiteTargets[
+                  Math.floor(
+                    Math.random() * websiteTargets.length
+                  )
+                ];
 
               if (!target) continue;
 
               particles.push({
                 x: px,
                 y: py,
+
                 targetX: target.x,
                 targetY: target.y,
+
                 vx: 0,
                 vy: 0,
-                radius: 0.25 + Math.random() * 0.35,
+
+                radius: 0.35 + Math.random() * 0.45,
+
                 alpha,
+
                 color: "#A52D50",
+
                 delay: Math.random() * 650,
+
                 stage: pairIndex,
+
                 falling: false,
                 formed: false,
               });
@@ -329,28 +499,24 @@ function TechnologyParticleAnimation() {
       });
     };
 
+    // =========================================
+    // PARTICLE RENDERING
+    // =========================================
+
     const drawParticles = (elapsed: number) => {
       ctx.clearRect(0, 0, width, height);
 
-      const glow = ctx.createRadialGradient(
-        width / 2,
-        height * 0.38,
-        5,
-        width / 2,
-        height * 0.38,
-        width * 0.55
-      );
-
-      glow.addColorStop(0, "rgba(165,45,80,0.08)");
-      glow.addColorStop(1, "rgba(165,45,80,0)");
-
-      ctx.fillStyle = glow;
-      ctx.fillRect(0, 0, width, height);
+      if (backgroundGlow) {
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = backgroundGlow;
+        ctx.fillRect(0, 0, width, height);
+      }
 
       particles.forEach((particle) => {
         const particleStageTime =
           elapsed - particle.stage * STAGE_DURATION;
 
+        // Wait before particles start falling.
         if (
           !particle.falling &&
           !particle.formed &&
@@ -359,23 +525,31 @@ function TechnologyParticleAnimation() {
           particle.falling = true;
         }
 
+        // Particle movement.
         if (particle.falling && !particle.formed) {
           particle.vy += 0.055;
+
           particle.vy = Math.min(particle.vy, 3.8);
 
           particle.x += particle.vx;
           particle.y += particle.vy;
-          particle.x += (particle.targetX - particle.x) * 0.009;
+
+          // Move toward the website target.
+          particle.x +=
+            (particle.targetX - particle.x) * 0.009;
 
           if (particle.y >= particle.targetY) {
             particle.y = particle.targetY;
+
             particle.vy = 0;
             particle.vx = 0;
+
             particle.formed = true;
             particle.falling = false;
           }
         }
 
+        // Smooth final positioning.
         if (particle.formed) {
           const dx = particle.targetX - particle.x;
           const dy = particle.targetY - particle.y;
@@ -383,27 +557,22 @@ function TechnologyParticleAnimation() {
           particle.x += dx * 0.12;
           particle.y += dy * 0.12;
 
-          if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) {
+          if (
+            Math.abs(dx) < 0.5 &&
+            Math.abs(dy) < 0.5
+          ) {
             particle.x = particle.targetX;
             particle.y = particle.targetY;
           }
         }
 
-        const gradient = ctx.createRadialGradient(
-          particle.x - particle.radius * 0.4,
-          particle.y - particle.radius * 0.4,
-          0,
-          particle.x,
-          particle.y,
-          particle.radius * 1.5
-        );
-
-        gradient.addColorStop(0, "#FFEAF0");
-        gradient.addColorStop(0.38, particle.color);
-        gradient.addColorStop(1, "#702038");
-
+        // Marble particle.
         ctx.globalAlpha = particle.alpha;
+
+        ctx.fillStyle = particle.color;
+
         ctx.beginPath();
+
         ctx.arc(
           particle.x,
           particle.y,
@@ -412,72 +581,227 @@ function TechnologyParticleAnimation() {
           Math.PI * 2
         );
 
-        ctx.fillStyle = gradient;
+        ctx.fill();
+
+        // Small marble highlight.
+        ctx.globalAlpha = particle.alpha * 0.75;
+
+        ctx.fillStyle = "#FFEAF0";
+
+        ctx.beginPath();
+
+        ctx.arc(
+          particle.x - particle.radius * 0.32,
+          particle.y - particle.radius * 0.32,
+          Math.max(0.12, particle.radius * 0.3),
+          0,
+          Math.PI * 2
+        );
+
         ctx.fill();
       });
 
       ctx.globalAlpha = 1;
     };
 
-    const animate = async () => {
-      const images = await Promise.all(imagePromises);
+    // =========================================
+    // CHECK PARTICLE COMPLETION
+    // =========================================
 
-      if (disposed) return;
-
-      startTime = performance.now();
-
-      const render = (now: number) => {
-        if (disposed) return;
-
-        const elapsed = now - startTime;
-
-        const stageIndex = Math.min(
-          4,
-          Math.floor(elapsed / STAGE_DURATION)
+    const isAllParticlesSettled = () => {
+      return particles.every((particle) => {
+        const dx = Math.abs(
+          particle.targetX - particle.x
         );
 
-        if (stageIndex !== currentStage) {
-          currentStage = stageIndex;
-          createIconParticles(images, stageIndex);
-          setActiveStage(stageIndex);
-        }
+        const dy = Math.abs(
+          particle.targetY - particle.y
+        );
 
-        drawParticles(elapsed);
+        return (
+          particle.formed &&
+          dx < 0.5 &&
+          dy < 0.5
+        );
+      });
+    };
 
-        const allParticlesSettled =
-          particles.length > 0 &&
-          particles.every((particle) => {
-            const dx = Math.abs(particle.targetX - particle.x);
-            const dy = Math.abs(particle.targetY - particle.y);
+    // =========================================
+    // ANIMATION LOOP
+    // =========================================
 
-            return particle.formed && dx < 0.5 && dy < 0.5;
-          });
+    const render = (now: number) => {
+      if (
+        disposed ||
+        !isVisible ||
+        isFinished ||
+        !imagesReady
+      ) {
+        return;
+      }
 
-        if (stageIndex === 4 && allParticlesSettled) {
-          setActiveStage(5);
-          return;
-        }
+      const elapsed =
+        elapsedBeforePause + (now - runStartedAt);
 
-        animationFrame = requestAnimationFrame(render);
-      };
+      // Only two stages:
+      // 0 = React + Next.js
+      // 1 = TypeScript + Tailwind CSS
+      const stageIndex = Math.min(
+        TOTAL_STAGES - 1,
+        Math.floor(elapsed / STAGE_DURATION)
+      );
+
+      if (stageIndex !== currentStage) {
+        currentStage = stageIndex;
+
+        createIconParticles(imagesCache, stageIndex);
+
+        setActiveStage(stageIndex);
+      }
+
+      drawParticles(elapsed);
+
+      const allParticlesSettled =
+        particles.length > 0 &&
+        isAllParticlesSettled();
+
+      const noParticlesAvailable =
+        particles.length === 0 &&
+        elapsed >= TOTAL_STAGES * STAGE_DURATION;
+
+      // Finish only after the second phase.
+      if (
+        stageIndex === TOTAL_STAGES - 1 &&
+        (allParticlesSettled || noParticlesAvailable)
+      ) {
+        isFinished = true;
+
+        setActiveStage(2);
+
+        return;
+      }
 
       animationFrame = requestAnimationFrame(render);
     };
 
+    // =========================================
+    // VISIBILITY MANAGEMENT
+    // =========================================
+
+    const pauseAnimation = () => {
+      if (!isVisible || isFinished) return;
+
+      isVisible = false;
+
+      elapsedBeforePause +=
+        performance.now() - runStartedAt;
+
+      cancelAnimationFrame(animationFrame);
+    };
+
+    const resumeAnimation = () => {
+      if (
+        disposed ||
+        isVisible ||
+        isFinished ||
+        !imagesReady
+      ) {
+        return;
+      }
+
+      if (document.hidden) return;
+
+      isVisible = true;
+
+      runStartedAt = performance.now();
+
+      animationFrame = requestAnimationFrame(render);
+    };
+
+    const intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+
+        if (!entry) return;
+
+        if (entry.isIntersecting) {
+          resumeAnimation();
+        } else {
+          pauseAnimation();
+        }
+      },
+      {
+        threshold: 0.05,
+      }
+    );
+
+    intersectionObserver.observe(canvas);
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        pauseAnimation();
+      } else {
+        resumeAnimation();
+      }
+    };
+
+    document.addEventListener(
+      "visibilitychange",
+      handleVisibilityChange
+    );
+
+    // =========================================
+    // START ANIMATION AFTER IMAGES LOAD
+    // =========================================
+
+    const animate = async () => {
+      imagesCache = await Promise.all(imagePromises);
+
+      if (disposed) return;
+
+      imagesReady = true;
+
+      // Reduced motion support.
+      if (prefersReducedMotion.matches) {
+        setActiveStage(2);
+        isFinished = true;
+        return;
+      }
+
+      // IntersectionObserver will start the animation
+      // when the canvas enters the viewport.
+      resumeAnimation();
+    };
+
     void animate();
+
+    // =========================================
+    // CLEANUP
+    // =========================================
 
     return () => {
       disposed = true;
+
       cancelAnimationFrame(animationFrame);
-      observer.disconnect();
+
+      resizeObserver.disconnect();
+      intersectionObserver.disconnect();
+
+      document.removeEventListener(
+        "visibilitychange",
+        handleVisibilityChange
+      );
     };
   }, []);
 
   return (
     <div className="particle-stage">
-      <canvas ref={canvasRef} className="particle-canvas" />
+      <canvas
+        ref={canvasRef}
+        className="particle-canvas"
+      />
 
-      {activeStage === 5 && (
+      {activeStage === 2 && (
         <div className="particle-finish-message">
           <span className="finish-eyebrow">
             THE FINAL RESULT
@@ -498,13 +822,19 @@ function TechnologyParticleAnimation() {
       <div className="particle-top-label">
         <span className="particle-live-dot" />
 
-        {activeStage === 5
+        {activeStage === 2
           ? "DIGITAL EXPERIENCE CREATED"
-          : "TECHNOLOGY IN MOTION"}
+          : activeStage === 1
+            ? "COMPLETING THE WEBSITE"
+            : "TECHNOLOGY IN MOTION"}
       </div>
     </div>
   );
 }
+
+// =============================================
+// ABOUT SECTION
+// =============================================
 
 export function AboutSection() {
   return (
@@ -513,6 +843,7 @@ export function AboutSection() {
       className="relative isolate overflow-hidden bg-[#F5F5F5] py-20 text-[#351525] sm:py-28"
     >
       {/* BACKGROUND */}
+
       <div className="pointer-events-none absolute inset-0 -z-10">
         <div className="about-bg-glow absolute left-[30%] top-[15%] h-[400px] w-[400px] rounded-full bg-[#A52D50]/[0.08] blur-[130px]" />
 
@@ -522,30 +853,17 @@ export function AboutSection() {
       </div>
 
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10 xl:px-16">
-
-        {/* SECTION HEADING */}
-        <div className="mb-14 flex flex-col gap-4 md:mb-16">
-          <div className="flex items-center gap-3">
-            <span className="h-[1px] w-8 bg-[#A52D50]" />
-
-            <span className="text-[10px] font-semibold uppercase tracking-[3.5px] text-[#A52D50]">
-              Get to know me
-            </span>
-          </div>
-
-          <h2 className="max-w-3xl text-3xl font-semibold leading-[1.2] tracking-[-1.3px] text-[#351525] sm:text-4xl lg:text-[46px]">
-            Behind the code,
-          </h2>
-        </div>
-
         {/* MAIN LAYOUT */}
+
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[0.85fr_1.4fr_0.75fr] lg:gap-8 xl:gap-12">
-
           {/* LEFT - ABOUT CONTENT */}
-          <div className="relative z-10 max-w-xl">
 
+          <div className="relative z-10 max-w-xl">
             <div className="mb-5 flex items-center gap-2">
-              <Sparkles size={15} className="text-[#A52D50]" />
+              <Sparkles
+                size={15}
+                className="text-[#A52D50]"
+              />
 
               <span className="text-[10px] font-semibold uppercase tracking-[2.5px] text-[#351525]/55">
                 A little about me
@@ -571,11 +889,14 @@ export function AboutSection() {
             </p>
 
             {/* FOCUS AREAS */}
-            <div className="mb-8 space-y-4">
 
+            <div className="mb-8 space-y-4">
               <div className="flex items-center gap-3">
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#A52D50]/15 bg-[#A52D50]/[0.07]">
-                  <Code2 size={16} className="text-[#A52D50]" />
+                  <Code2
+                    size={16}
+                    className="text-[#A52D50]"
+                  />
                 </span>
 
                 <div>
@@ -591,7 +912,10 @@ export function AboutSection() {
 
               <div className="flex items-center gap-3">
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#A52D50]/15 bg-[#A52D50]/[0.07]">
-                  <Layers3 size={16} className="text-[#A52D50]" />
+                  <Layers3
+                    size={16}
+                    className="text-[#A52D50]"
+                  />
                 </span>
 
                 <div>
@@ -604,7 +928,6 @@ export function AboutSection() {
                   </p>
                 </div>
               </div>
-
             </div>
 
             <Link
@@ -618,12 +941,11 @@ export function AboutSection() {
                 className="text-[#A52D50] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
               />
             </Link>
-
           </div>
 
           {/* MIDDLE - PARTICLE ANIMATION */}
-          <div className="relative mx-auto w-full max-w-[620px]">
 
+          <div className="relative mx-auto w-full max-w-[620px]">
             <div className="mb-5 flex items-center justify-between">
               <span className="text-[9px] font-bold uppercase tracking-[2.5px] text-[#351525]/45">
                 My technology universe
@@ -636,12 +958,11 @@ export function AboutSection() {
             </div>
 
             <TechnologyParticleAnimation />
-
           </div>
 
           {/* RIGHT - STATISTICS */}
-          <div className="relative z-10">
 
+          <div className="relative z-10">
             <div className="mb-6">
               <span className="mb-3 block text-[9px] font-bold uppercase tracking-[2.8px] text-[#A52D50]">
                 The journey so far
@@ -658,7 +979,6 @@ export function AboutSection() {
             </div>
 
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-1">
-
               {stats.map((stat) => (
                 <div
                   key={stat.label}
@@ -679,7 +999,6 @@ export function AboutSection() {
                   <div className="mt-4 h-[2px] w-7 rounded-full bg-[#A52D50]/50 transition-all duration-300 group-hover:w-14 group-hover:bg-[#A52D50]" />
                 </div>
               ))}
-
             </div>
 
             <Link
@@ -689,13 +1008,12 @@ export function AboutSection() {
               Explore my projects
               <ArrowDownRight size={14} />
             </Link>
-
           </div>
-
         </div>
       </div>
 
       {/* ANIMATION STYLES */}
+
       <style jsx global>{`
         .about-grid {
           background-image:
