@@ -24,3 +24,117 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* =========================================
+   CINEMATIC HERO - ORBIT ANIMATION
+========================================= */
+
+.hero-orbit {
+  transform-origin: center center;
+  animation: hero-orbit-rotation 22s linear infinite;
+}
+
+.hero-orbit-dot {
+  transform-origin: center center;
+  animation: hero-orbit-rotation 15s linear infinite reverse;
+}
+
+@keyframes hero-orbit-rotation {
+  from {
+    rotate: 0deg;
+  }
+
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* =========================================
+   CINEMATIC SMOKE EFFECT
+========================================= */
+
+.hero-smoke {
+  pointer-events: none;
+  will-change: translate, scale, opacity;
+}
+
+.hero-smoke-one {
+  animation: hero-smoke-one 9s ease-in-out infinite alternate;
+}
+
+.hero-smoke-two {
+  animation: hero-smoke-two 12s ease-in-out infinite alternate;
+}
+
+.hero-smoke-three {
+  animation: hero-smoke-three 10s ease-in-out infinite alternate;
+}
+
+@keyframes hero-smoke-one {
+  0% {
+    translate: -2% 0;
+    scale: 0.92;
+    opacity: 0.45;
+  }
+
+  50% {
+    translate: 2% -4%;
+    scale: 1.08;
+    opacity: 0.8;
+  }
+
+  100% {
+    translate: -1% 3%;
+    scale: 1;
+    opacity: 0.55;
+  }
+}
+
+@keyframes hero-smoke-two {
+  0% {
+    translate: 3% 2%;
+    scale: 0.9;
+    opacity: 0.35;
+  }
+
+  50% {
+    translate: -3% -5%;
+    scale: 1.12;
+    opacity: 0.7;
+  }
+
+  100% {
+    translate: 2% 1%;
+    scale: 0.98;
+    opacity: 0.4;
+  }
+}
+
+@keyframes hero-smoke-three {
+  0% {
+    translate: -4% 3%;
+    scale: 0.95;
+    opacity: 0.25;
+  }
+
+  50% {
+    translate: 4% -3%;
+    scale: 1.1;
+    opacity: 0.6;
+  }
+
+  100% {
+    translate: -2% 2%;
+    scale: 1;
+    opacity: 0.3;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .hero-orbit,
+  .hero-orbit-dot,
+  .hero-smoke {
+    animation: none !important;
+  }
+}
