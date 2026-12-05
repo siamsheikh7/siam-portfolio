@@ -366,29 +366,29 @@ export default function TestimonialsSection() {
         <div className="testimonial-reveal mt-9 flex justify-center">
           <Link
             href="/contact"
-            className="cta-banner group relative flex w-full max-w-[790px] items-center justify-between gap-5 overflow-hidden rounded-full bg-gradient-to-r from-[#8A1745] via-[#681536] to-[#421126] px-4 py-4 text-white shadow-[0_14px_35px_rgba(74,16,42,0.15)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(74,16,42,0.23)] sm:px-10 sm:py-7"
+            className="cta-banner group relative flex w-full max-w-[790px] items-center justify-between gap-5 overflow-hidden rounded-full bg-gradient-to-r from-[#8A1745] via-[#681536] to-[#421126] px-4 py-4 text-white shadow-[0_14px_35px_rgba(74,16,42,0.15)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(74,16,42,0.23)] sm:px-5 sm:py-4"
           >
             <div className="pointer-events-none absolute -right-10 -top-20 h-48 w-48 rounded-full border-[25px] border-white/[0.06] transition-transform duration-700 group-hover:scale-125" />
 
             <div className="relative z-10 flex min-w-0 items-center gap-4 sm:gap-6">
               <Rocket
-                size={39}
+                size={32}
                 strokeWidth={1.5}
                 className="shrink-0 text-[#F3B6C8] transition-transform duration-500 group-hover:-translate-y-1 group-hover:translate-x-1"
               />
 
               <div className="min-w-0">
-                <h3 className="font-serif text-[20px] font-bold sm:text-[26px]">
+                <h3 className="font-serif text-[16px] font-bold sm:text-[22px]">
                   Let&apos;s Work Together
                 </h3>
-                <p className="mt-1 text-[11px] text-[#E9CFD8] sm:text-[13px]">
+                <p className="mt-1 text-[10px] text-[#E9CFD8] sm:text-[11px]">
                   Turn your ideas into something extraordinary.
                 </p>
               </div>
             </div>
 
-            <div className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-[#681536] transition-all duration-300 group-hover:rotate-45 group-hover:bg-[#F3B6C8]">
-              <ArrowRight size={21} />
+            <div className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-[#681536] transition-all duration-300 group-hover:rotate-45 group-hover:bg-[#F3B6C8]">
+              <ArrowRight size={17} />
             </div>
           </Link>
         </div>
