@@ -138,7 +138,7 @@ export default function TestimonialsSection() {
             CLIENT REVIEWS
           </div>
 
-          <h2 className="font-serif text-[clamp(42px,6vw,76px)] font-bold leading-[1.04] tracking-[-0.055em] text-[#21121A]">
+          <h2 className="font-serif text-[clamp(32px,5vw,56px)] font-bold leading-[1.04] tracking-[-0.055em] text-[#21121A]">
             What My Clients{" "}
             <span className="text-[#92264B]">Say</span>
           </h2>
@@ -203,7 +203,7 @@ export default function TestimonialsSection() {
                 />
 
                 <div key={activeReview} className="review-content">
-                  <p className="max-w-[470px] font-serif text-[20px] leading-[1.55] text-[#FFF6F8] sm:text-[22px] lg:text-[25px]">
+                  <p className="max-w-[470px] font-serif text-[14px] leading-[1.55] text-[#FFF6F8] sm:text-[14px] lg:text-[20px]">
                     {currentReview.quote}
                   </p>
 
@@ -274,7 +274,7 @@ export default function TestimonialsSection() {
                       strokeWidth={1}
                     />
 
-                    <p className="font-serif text-[15px] leading-[1.65] text-[#49313D] sm:text-[16px]">
+                    <p className="font-serif text-[12px] leading-[1.65] text-[#49313D] sm:text-[14px]">
                       {testimonial.review}
                     </p>
 
@@ -366,7 +366,7 @@ export default function TestimonialsSection() {
         <div className="testimonial-reveal mt-9 flex justify-center">
           <Link
             href="/contact"
-            className="cta-banner group relative flex w-full max-w-[790px] items-center justify-between gap-5 overflow-hidden rounded-full bg-gradient-to-r from-[#8A1745] via-[#681536] to-[#421126] px-6 py-6 text-white shadow-[0_14px_35px_rgba(74,16,42,0.15)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(74,16,42,0.23)] sm:px-10 sm:py-7"
+            className="cta-banner group relative flex w-full max-w-[790px] items-center justify-between gap-5 overflow-hidden rounded-full bg-gradient-to-r from-[#8A1745] via-[#681536] to-[#421126] px-4 py-4 text-white shadow-[0_14px_35px_rgba(74,16,42,0.15)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(74,16,42,0.23)] sm:px-10 sm:py-7"
           >
             <div className="pointer-events-none absolute -right-10 -top-20 h-48 w-48 rounded-full border-[25px] border-white/[0.06] transition-transform duration-700 group-hover:scale-125" />
 
