@@ -92,8 +92,8 @@ export default function ContactSection() {
       {/* Background decorations */}
       <div className="contact-decoration decoration-top-left" />
       <div className="contact-decoration decoration-top-right" />
-      <div className="contact-decoration decoration-bottom-left" />
-      <div className="contact-decoration decoration-bottom-right" />
+      
+      
 
       <div className="contact-ring ring-left" />
       <div className="contact-ring ring-right" />
