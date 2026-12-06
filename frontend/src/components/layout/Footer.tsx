@@ -463,7 +463,7 @@ export default function Footer() {
         .newsletter-copy h2 {
           margin: 0;
           color: #4b071f;
-          font-size: clamp(42px, 4.1vw, 66px);
+          font-size: clamp(32px, 3.1vw, 56px);
           font-weight: 600;
           letter-spacing: -2.5px;
           line-height: 1.12;
@@ -472,7 +472,7 @@ export default function Footer() {
         .newsletter-copy p {
           margin: 14px 0 0;
           color: #5a1a30;
-          font-size: clamp(17px, 1.6vw, 25px);
+          font-size: clamp(14px, 1.2vw, 18px);
           line-height: 1.45;
         }
 
@@ -493,8 +493,8 @@ export default function Footer() {
         .newsletter-input-wrap {
           display: flex;
           align-items: center;
-          min-height: 88px;
-          padding: 5px;
+          min-height: 58px;
+          padding: 4px;
           border: 1.8px solid #d96c8c;
           border-radius: 60px;
           background: rgba(255, 248, 249, 0.78);
@@ -524,7 +524,7 @@ export default function Footer() {
         .newsletter-input-wrap input {
           min-width: 0;
           flex: 1;
-          height: 66px;
+          height: 56px;
           padding: 0 12px;
           border: 0;
           outline: 0;
@@ -546,7 +546,7 @@ export default function Footer() {
           justify-content: center;
           gap: 15px;
           min-width: 230px;
-          height: 76px;
+          height: 56px;
           padding: 0 28px;
           border: 0;
           border-radius: 50px;
