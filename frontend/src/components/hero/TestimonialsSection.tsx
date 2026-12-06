@@ -320,7 +320,7 @@ export default function TestimonialsSection() {
               />
               <div>
                 <p className="font-serif text-[30px] font-bold leading-none text-[#761D3E]">
-                  Multiple
+                  41+
                 </p>
                 <p className="mt-1 text-[12px] text-[#66545D]">
                   Projects Delivered
@@ -332,10 +332,10 @@ export default function TestimonialsSection() {
               <Trophy size={36} strokeWidth={1.6} className="text-[#8B2448]" />
               <div>
                 <p className="font-serif text-[30px] font-bold leading-none text-[#761D3E]">
-                  Full-Stack
+                  5+
                 </p>
                 <p className="mt-1 text-[12px] text-[#66545D]">
-                  Development Solutions
+                  Year Of Experience
                 </p>
               </div>
             </div>
