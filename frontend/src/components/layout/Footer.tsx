@@ -633,14 +633,14 @@ export default function Footer() {
         .footer-brand-name {
           margin-top: -2px;
           color: #fff0f3;
-          font-size: 35px;
+          font-size: 29px;
           line-height: 1.15;
         }
 
         .footer-role {
           margin: 5px 0 0;
           color: #e9b5c4;
-          font-size: 17px;
+          font-size: 14px;
           line-height: 1.5;
         }
 
@@ -648,7 +648,7 @@ export default function Footer() {
           max-width: 300px;
           margin: 30px 0 0;
           color: #f4dce3;
-          font-size: 20px;
+          font-size: 17px;
           line-height: 1.42;
         }
 
@@ -669,8 +669,8 @@ export default function Footer() {
 
         .footer-socials a {
           display: grid;
-          width: 42px;
-          height: 42px;
+          width: 32px;
+          height: 32px;
           place-items: center;
           border-radius: 50%;
           color: #4b071f;
@@ -703,7 +703,7 @@ export default function Footer() {
         .footer-column h3 {
           margin: 0 0 27px;
           color: #fff4f6;
-          font-size: 31px;
+          font-size: 25px;
           font-weight: 600;
           line-height: 1.2;
           white-space: nowrap;
@@ -721,7 +721,7 @@ export default function Footer() {
         .footer-column li,
         .footer-column li a {
           color: #edcbd5;
-          font-size: 20px;
+          font-size: 16px;
           line-height: 1.35;
           text-decoration: none;
           transition: color 0.25s ease, transform 0.25s ease;
@@ -741,7 +741,7 @@ export default function Footer() {
         .footer-link-arrow {
           color: #f3a5ba;
           font-family: Arial, sans-serif;
-          font-size: 29px;
+          font-size: 20px;
           line-height: 0.8;
           transition: transform 0.25s ease;
         }
@@ -766,7 +766,7 @@ export default function Footer() {
           gap: 18px;
           min-width: 0;
           color: #edcbd5;
-          font-size: 19px;
+          font-size: 16px;
           line-height: 1.4;
           text-decoration: none;
           overflow-wrap: anywhere;
@@ -827,7 +827,7 @@ export default function Footer() {
         .footer-bottom p {
           margin: 0;
           color: #f5e4e9;
-          font-size: 19px;
+          font-size: 14px;
           text-align: center;
         }
 
@@ -843,8 +843,8 @@ export default function Footer() {
           top: 50%;
           right: 0;
           display: grid;
-          width: 62px;
-          height: 62px;
+          width: 42px;
+          height: 42px;
           place-items: center;
           border: 0;
           border-radius: 50%;
