@@ -193,7 +193,7 @@ export default function ContactSection() {
             <div className="form-heading">
 
               <div className="form-heading-icon">
-                <MessageSquare size={27} />
+                <MessageSquare size={20} />
               </div>
 
               <div className="form-heading-content">
@@ -418,7 +418,7 @@ export default function ContactSection() {
 
         .contact-eyebrow {
           display: inline-flex;
-          height: 41px;
+          height: 30px;
           align-items: center;
           gap: 12px;
           border: 1px solid #d9a0b2;
@@ -427,7 +427,7 @@ export default function ContactSection() {
           padding: 0 17px;
           color: #a52d50;
           font-family: Georgia, "Times New Roman", serif;
-          font-size: 14px;
+          font-size: 12px;
           font-weight: 700;
           letter-spacing: 0.06em;
         }
@@ -436,7 +436,7 @@ export default function ContactSection() {
           margin-top: 20px;
           color: #280e1d;
           font-family: Georgia, "Times New Roman", serif;
-          font-size: clamp(49px, 4.6vw, 68px);
+          font-size: clamp(39px, 3.6vw, 48px);
           font-weight: 700;
           line-height: 1.04;
           letter-spacing: -0.06em;
@@ -874,8 +874,8 @@ export default function ContactSection() {
 
         .form-heading-icon {
           display: flex;
-          width: 67px;
-          height: 67px;
+          width: 57px;
+          height: 57px;
           flex-shrink: 0;
           align-items: center;
           justify-content: center;
@@ -887,7 +887,7 @@ export default function ContactSection() {
         .form-heading-content h2 {
           color: #2e1020;
           font-family: Georgia, "Times New Roman", serif;
-          font-size: clamp(27px, 2.3vw, 36px);
+          font-size: clamp(22px, 2.0vw, 30px);
           font-weight: 700;
           letter-spacing: -0.045em;
         }
@@ -979,7 +979,7 @@ export default function ContactSection() {
 
         .contact-submit {
           display: flex;
-          min-height: 62px;
+          min-height: 52px;
           align-items: center;
           justify-content: center;
           gap: 15px;
@@ -993,7 +993,7 @@ export default function ContactSection() {
           );
           color: #fff;
           font-family: Georgia, "Times New Roman", serif;
-          font-size: 17px;
+          font-size: 14px;
           font-weight: 700;
           box-shadow: 0 12px 23px rgba(113, 22, 56, 0.2);
           cursor: pointer;
