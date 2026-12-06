@@ -1,3 +1,4 @@
+
 "use client";
 
 import type { FormEvent } from "react";
@@ -100,8 +101,10 @@ export default function ContactSection() {
       <div className="contact-dot-pattern" />
 
       <div className="contact-container">
+
         {/* LEFT SIDE */}
         <div className="contact-left">
+
           <div className="contact-eyebrow">
             <Send size={17} />
             <span>GET IN TOUCH</span>
@@ -125,58 +128,70 @@ export default function ContactSection() {
 
           <div className="contact-short-line" />
 
-          {/* Contact information */}
-          <div className="contact-information">
-            <a
-              href={`mailto:${EMAIL}`}
-              className="contact-info-item"
-            >
-              <div className="contact-info-icon">
-                <Mail size={23} />
+          {/* CONTACT DETAILS + ENVELOPE */}
+          <div className="contact-details-layout">
+
+            {/* Contact Information */}
+            <div className="contact-information">
+
+              <a
+                href={`mailto:${EMAIL}`}
+                className="contact-info-item"
+              >
+                <div className="contact-info-icon">
+                  <Mail size={23} />
+                </div>
+
+                <div className="contact-info-content">
+                  <h3>Email</h3>
+                  <p>{EMAIL}</p>
+                </div>
+              </a>
+
+              <div className="contact-info-item">
+                <div className="contact-info-icon location-icon">
+                  <MapPin size={24} />
+                </div>
+
+                <div className="contact-info-content">
+                  <h3>Location</h3>
+                  <p>Dhaka, Bangladesh</p>
+                </div>
               </div>
 
-              <div className="contact-info-content">
-                <h3>Email</h3>
-                <p>{EMAIL}</p>
-              </div>
-            </a>
+              <a
+                href={LINKEDIN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact-info-item"
+              >
+                <div className="contact-info-icon linkedin-icon">
+                  <LinkedInIcon />
+                </div>
 
-            <div className="contact-info-item">
-              <div className="contact-info-icon location-icon">
-                <MapPin size={24} />
-              </div>
+                <div className="contact-info-content">
+                  <h3>LinkedIn</h3>
+                  <p>/siam-sheikh</p>
+                </div>
+              </a>
 
-              <div className="contact-info-content">
-                <h3>Location</h3>
-                <p>Dhaka, Bangladesh</p>
-              </div>
             </div>
 
-            <a
-              href={LINKEDIN_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="contact-info-item"
-            >
-              <div className="contact-info-icon linkedin-icon">
-                <LinkedInIcon />
-              </div>
+            {/* 3D Envelope - Right Side */}
+            <div className="contact-envelope-wrapper">
+              <EnvelopeIllustration />
+            </div>
 
-              <div className="contact-info-content">
-                <h3>LinkedIn</h3>
-                <p>/siam-sheikh</p>
-              </div>
-            </a>
           </div>
-
-          {/* 3D Envelope */}
-          <EnvelopeIllustration />
         </div>
 
         {/* RIGHT SIDE - FORM */}
         <div className="contact-right">
+
           <div className="contact-form-card">
+
             <div className="form-heading">
+
               <div className="form-heading-icon">
                 <MessageSquare size={27} />
               </div>
@@ -188,6 +203,7 @@ export default function ContactSection() {
                   as soon as possible.
                 </p>
               </div>
+
             </div>
 
             <div className="form-heading-line" />
@@ -196,7 +212,9 @@ export default function ContactSection() {
               className="contact-form"
               onSubmit={handleSubmit}
             >
+
               <div className="form-input-row">
+
                 <label className="form-field">
                   <UserRound size={21} />
 
@@ -220,6 +238,7 @@ export default function ContactSection() {
                     required
                   />
                 </label>
+
               </div>
 
               <label className="form-field">
@@ -249,13 +268,19 @@ export default function ContactSection() {
                 <span>Send Message</span>
                 <Send size={20} />
               </button>
+
             </form>
           </div>
         </div>
       </div>
 
-      {/* IMPORTANT: global styles fix for EnvelopeIllustration */}
+      {/* GLOBAL STYLES */}
       <style jsx global>{`
+
+        /* =========================
+           MAIN SECTION
+        ========================= */
+
         .contact-section {
           position: relative;
           isolation: isolate;
@@ -277,7 +302,9 @@ export default function ContactSection() {
           color: #351525;
         }
 
-        /* Background decorations */
+        /* =========================
+           BACKGROUND DECORATIONS
+        ========================= */
 
         .contact-decoration {
           position: absolute;
@@ -359,7 +386,9 @@ export default function ContactSection() {
           background-size: 13px 13px;
         }
 
-        /* Main layout */
+        /* =========================
+           MAIN LAYOUT
+        ========================= */
 
         .contact-container {
           position: relative;
@@ -374,7 +403,9 @@ export default function ContactSection() {
           padding: 75px 0;
         }
 
-        /* Left content */
+        /* =========================
+           LEFT CONTENT
+        ========================= */
 
         .contact-left {
           position: relative;
@@ -430,23 +461,36 @@ export default function ContactSection() {
           background: #c65d7e;
         }
 
-        /* Contact details */
+        /* =========================
+           CONTACT DETAILS LAYOUT
+        ========================= */
+
+        .contact-details-layout {
+          display: grid;
+          width: 100%;
+          grid-template-columns: minmax(0, 1fr) 230px;
+          align-items: center;
+          gap: 0;
+          margin-top: 28px;
+        }
 
         .contact-information {
           position: relative;
           z-index: 2;
           display: flex;
+          min-width: 0;
           flex-direction: column;
-          gap: 15px;
-          margin-top: 28px;
+          align-items: flex-start;
+          gap: 17px;
+          margin-top: 0;
         }
 
         .contact-info-item {
           display: flex;
-          width: fit-content;
+          width: 100%;
           min-width: 0;
           align-items: center;
-          gap: 15px;
+          gap: 12px;
           color: inherit;
           text-decoration: none;
           transition: transform 250ms ease;
@@ -458,8 +502,8 @@ export default function ContactSection() {
 
         .contact-info-icon {
           display: flex;
-          width: 48px;
-          height: 48px;
+          width: 45px;
+          height: 45px;
           flex-shrink: 0;
           align-items: center;
           justify-content: center;
@@ -483,6 +527,10 @@ export default function ContactSection() {
           height: 25px;
         }
 
+        .contact-info-content {
+          min-width: 0;
+        }
+
         .contact-info-content h3 {
           color: #351525;
           font-family: Georgia, "Times New Roman", serif;
@@ -494,12 +542,23 @@ export default function ContactSection() {
           margin-top: 3px;
           color: #76596a;
           font-family: Georgia, "Times New Roman", serif;
-          font-size: 14px;
+          font-size: 13px;
+          overflow-wrap: anywhere;
         }
 
         /* =========================
-           ENVELOPE CSS
+           3D ENVELOPE POSITION
         ========================= */
+
+        .contact-envelope-wrapper {
+          position: relative;
+          display: flex;
+          width: 100%;
+          min-width: 0;
+          align-items: center;
+          justify-content: center;
+          overflow: visible;
+        }
 
         .envelope-scene {
           position: relative;
@@ -507,12 +566,16 @@ export default function ContactSection() {
           width: 330px;
           height: 255px;
           flex-shrink: 0;
-          margin: 12px 0 -15px 30px;
+          margin: 0;
           pointer-events: none;
           visibility: visible;
           opacity: 1;
           isolation: isolate;
+          transform: scale(0.78);
+          transform-origin: center center;
         }
+
+        /* Envelope Glow */
 
         .envelope-glow {
           position: absolute;
@@ -525,6 +588,8 @@ export default function ContactSection() {
           background: rgba(215, 122, 150, 0.22);
           filter: blur(28px);
         }
+
+        /* Platform */
 
         .envelope-platform {
           position: absolute;
@@ -576,6 +641,8 @@ export default function ContactSection() {
           background: rgba(255, 255, 255, 0.7);
         }
 
+        /* Envelope Object */
+
         .envelope-object {
           position: absolute;
           z-index: 4;
@@ -602,6 +669,8 @@ export default function ContactSection() {
           );
         }
 
+        /* Envelope Paper */
+
         .envelope-paper {
           position: absolute;
           z-index: 1;
@@ -624,6 +693,8 @@ export default function ContactSection() {
           font-family: Georgia, serif;
           font-size: 12px;
         }
+
+        /* Envelope Flaps */
 
         .envelope-flap-left,
         .envelope-flap-right,
@@ -673,6 +744,8 @@ export default function ContactSection() {
           );
         }
 
+        /* At Symbol */
+
         .envelope-at {
           position: absolute;
           z-index: 6;
@@ -698,6 +771,8 @@ export default function ContactSection() {
           animation: symbolFloat 4s ease-in-out infinite;
         }
 
+        /* Orbit */
+
         .envelope-orbit {
           position: absolute;
           top: 47%;
@@ -715,6 +790,8 @@ export default function ContactSection() {
           transform: translate(-50%, -50%) rotate(18deg);
           opacity: 0.7;
         }
+
+        /* Floating Orbs */
 
         .envelope-orb {
           position: absolute;
@@ -749,7 +826,9 @@ export default function ContactSection() {
           height: 12px;
         }
 
-        /* Form card */
+        /* =========================
+           FORM CARD
+        ========================= */
 
         .contact-right {
           position: relative;
@@ -783,6 +862,8 @@ export default function ContactSection() {
           content: "";
           pointer-events: none;
         }
+
+        /* Form Heading */
 
         .form-heading {
           position: relative;
@@ -825,6 +906,8 @@ export default function ContactSection() {
           margin: 27px 0;
           background: #a52d50;
         }
+
+        /* Form */
 
         .contact-form {
           position: relative;
@@ -892,6 +975,8 @@ export default function ContactSection() {
           resize: vertical;
         }
 
+        /* Submit Button */
+
         .contact-submit {
           display: flex;
           min-height: 62px;
@@ -922,7 +1007,9 @@ export default function ContactSection() {
           box-shadow: 0 17px 28px rgba(113, 22, 56, 0.28);
         }
 
-        /* Animations */
+        /* =========================
+           ANIMATIONS
+        ========================= */
 
         @keyframes envelopeFloat {
           0%,
@@ -946,9 +1033,12 @@ export default function ContactSection() {
           }
         }
 
-        /* Tablet */
+        /* =========================
+           TABLET
+        ========================= */
 
         @media (max-width: 1150px) {
+
           .contact-container {
             width: calc(100% - 60px);
             grid-template-columns: 0.95fr 1.05fr;
@@ -963,11 +1053,29 @@ export default function ContactSection() {
             font-size: 15px;
           }
 
+          .contact-details-layout {
+            grid-template-columns: minmax(0, 1fr) 195px;
+          }
+
+          .contact-information {
+            gap: 15px;
+          }
+
+          .contact-info-item {
+            gap: 10px;
+          }
+
+          .contact-info-icon {
+            width: 42px;
+            height: 42px;
+          }
+
+          .contact-info-content p {
+            font-size: 12px;
+          }
+
           .envelope-scene {
-            width: 300px;
-            transform: scale(0.9);
-            transform-origin: left top;
-            margin-bottom: -25px;
+            transform: scale(0.68);
           }
 
           .contact-form-card {
@@ -984,9 +1092,12 @@ export default function ContactSection() {
           }
         }
 
-        /* Mobile */
+        /* =========================
+           MOBILE
+        ========================= */
 
         @media (max-width: 760px) {
+
           .contact-section {
             min-height: auto;
           }
@@ -1011,16 +1122,47 @@ export default function ContactSection() {
             display: none;
           }
 
+          /* Contact Details */
+
+          .contact-details-layout {
+            grid-template-columns: 1fr;
+            gap: 5px;
+            margin-top: 25px;
+          }
+
           .contact-information {
             gap: 14px;
           }
 
-          .envelope-scene {
-            width: min(100%, 330px);
-            height: 245px;
-            margin: 5px auto 0;
-            transform: none;
+          .contact-info-item {
+            gap: 12px;
           }
+
+          .contact-info-icon {
+            width: 45px;
+            height: 45px;
+          }
+
+          .contact-info-content p {
+            font-size: 14px;
+          }
+
+          /* Envelope */
+
+          .contact-envelope-wrapper {
+            min-height: 240px;
+            margin-top: 5px;
+          }
+
+          .envelope-scene {
+            width: 330px;
+            height: 245px;
+            margin: 0 auto;
+            transform: scale(0.9);
+            transform-origin: center center;
+          }
+
+          /* Form */
 
           .contact-form-card {
             padding: 28px 22px;
@@ -1049,7 +1191,12 @@ export default function ContactSection() {
           }
         }
 
+        /* =========================
+           SMALL MOBILE
+        ========================= */
+
         @media (max-width: 420px) {
+
           .contact-container {
             width: calc(100% - 30px);
           }
@@ -1066,14 +1213,22 @@ export default function ContactSection() {
             font-size: 23px;
           }
 
+          .contact-details-layout {
+            grid-template-columns: 1fr;
+          }
+
           .envelope-scene {
-            transform: scale(0.92);
-            transform-origin: center top;
-            margin-bottom: -15px;
+            transform: scale(0.82);
+            transform-origin: center center;
           }
         }
 
+        /* =========================
+           REDUCED MOTION
+        ========================= */
+
         @media (prefers-reduced-motion: reduce) {
+
           .contact-section *,
           .contact-section *::before,
           .contact-section *::after {
@@ -1081,6 +1236,7 @@ export default function ContactSection() {
             transition: none !important;
           }
         }
+
       `}</style>
     </section>
   );
