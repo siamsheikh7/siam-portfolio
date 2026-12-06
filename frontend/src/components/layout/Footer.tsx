@@ -425,10 +425,13 @@ export default function Footer() {
           min-height: 330px;
           padding: 76px 6% 115px;
           color: #4b071f;
-          background:
-            radial-gradient(ellipse at 4% 15%, rgba(245, 245, 245, 0.8), transparent 14%),
-            radial-gradient(ellipse at 33% 5%, rgba(245, 245, 245, 0.8), transparent 12%),
-            linear-gradient(110deg, #fbe9ed 0%, #fff8f8 52%, #f8e2e8 100%);
+          background: linear-gradient(
+  110deg,
+  #F5F5F5 0%,
+  #F5F5F5 65%,
+  #F0ECEE 100%
+);
+            
         }
 
         .newsletter-inner {
