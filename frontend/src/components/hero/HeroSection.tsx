@@ -746,7 +746,6 @@ export function HeroSection() {
                 src={themes.black.image}
                 alt="Siam Sheikh wearing a black T-shirt"
                 fill
-                priority
                 sizes="(max-width: 768px) 70vw, 40vw"
                 className="object-cover object-top"
               />
