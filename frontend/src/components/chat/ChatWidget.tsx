@@ -29,6 +29,8 @@ export default function ChatWidget() {
   const [input, setInput] = useState("");
   const [conversationId, setConversationId] = useState<string | null>(null);
   const [isSending, setIsSending] = useState(false);
+  const [isInitializing, setIsInitializing] = useState(false);
+  const [apiError, setApiError] = useState<string | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const visitorIdRef = useRef<string | null>(null);
   const initializingRef = useRef(false);
@@ -47,6 +49,8 @@ export default function ChatWidget() {
   const initConversation = useCallback(async () => {
     if (initializingRef.current) return;
     initializingRef.current = true;
+    setIsInitializing(true);
+    setApiError(null);
 
     try {
       const visitorId = getOrCreateVisitorId();
@@ -57,9 +61,11 @@ export default function ChatWidget() {
       setConversationId(chat.conversationId);
       setMessages(chat.messages || []);
     } catch (err) {
+      setApiError(err instanceof Error ? err.message : "Unable to start chat");
       console.error("Failed to init conversation:", err);
     } finally {
       initializingRef.current = false;
+      setIsInitializing(false);
     }
   }, [getOrCreateVisitorId]);
 
@@ -68,7 +74,9 @@ export default function ChatWidget() {
     try {
       const chat = await apiFetch<Conversation>(`/chat/conversations/${conversationId}`);
       setMessages(chat.messages || []);
+      setApiError(null);
     } catch (err) {
+      setApiError(err instanceof Error ? err.message : "Unable to refresh messages");
       console.error("Failed to fetch messages:", err);
     }
   }, [conversationId]);
@@ -101,7 +109,9 @@ export default function ChatWidget() {
         }),
       });
       setMessages(chat.messages || []);
+      setApiError(null);
     } catch (err) {
+      setApiError(err instanceof Error ? err.message : "Unable to send message");
       console.error("Failed to send message:", err);
       setInput(content);
     } finally {
@@ -156,7 +166,9 @@ export default function ChatWidget() {
                 <h3 className="text-sm font-bold">Chat with Siam</h3>
                 <div className="flex items-center gap-1.5">
                   <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                  <span className="text-[10px] text-white/70">Online</span>
+                  <span className="text-[10px] text-white/70">
+                    {apiError ? "Connection issue" : isInitializing ? "Connecting..." : "Online"}
+                  </span>
                 </div>
               </div>
             </div>
@@ -190,6 +202,17 @@ export default function ChatWidget() {
                   Send a message to start a conversation.
                 </p>
               </div>
+            )}
+
+            {isInitializing && (
+              <p className="text-center text-xs text-[#351525]/50" role="status">
+                Connecting to chat...
+              </p>
+            )}
+            {apiError && (
+              <p className="rounded-lg bg-red-50 px-3 py-2 text-xs text-red-700" role="alert">
+                {apiError}
+              </p>
             )}
 
             {messages.map((msg) => (
@@ -240,11 +263,11 @@ export default function ChatWidget() {
                 onKeyDown={handleKeyDown}
                 placeholder="Type a message..."
                 className="flex-1 rounded-full border border-[#351525]/[0.12] bg-[#F5F5F5] px-4 py-2.5 text-sm outline-none transition-all focus:border-[#A52D50] focus:ring-2 focus:ring-[#A52D50]/10"
-                disabled={isSending}
+                disabled={isSending || !conversationId}
               />
               <button
                 onClick={sendMessage}
-                disabled={!input.trim() || isSending}
+                disabled={!input.trim() || isSending || !conversationId}
                 aria-label="Send message"
                 className="flex h-10 w-10 items-center justify-center rounded-full bg-[#A52D50] text-white transition-all hover:bg-[#8E2343] disabled:opacity-50"
               >
