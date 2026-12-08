@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useMemo } from "react";
 import Link from "next/link";
-import { Search, Filter, Grid3x3, List, ArrowUpRight, Github, ExternalLink, Sparkles } from "lucide-react";
+import { Search, Filter, Grid3x3, List, ArrowUpRight, GitBranch, ExternalLink, Sparkles } from "lucide-react";
 import { Project, ProjectFilters } from "@/types/project";
 import { apiFetch } from "@/lib/utils/api";
 
@@ -281,7 +281,7 @@ function ProjectCard({ project }: { project: Project }) {
                 rel="noopener noreferrer"
                 className="flex h-7 w-7 items-center justify-center rounded-full border border-[#351525]/10 text-[#351525]/65 transition-all hover:border-[#A52D50] hover:bg-[#A52D50] hover:text-white"
               >
-                <Github size={12} />
+                <GitBranch size={12} />
               </a>
             )}
             {project.liveUrl && (

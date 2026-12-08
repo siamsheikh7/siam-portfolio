@@ -5,7 +5,7 @@ import Link from "next/link";
 import {
   ArrowLeft,
   ArrowUpRight,
-  Github,
+  GitBranch,
   ExternalLink,
   CheckCircle2,
   Layers3,
@@ -121,7 +121,7 @@ export default function ProjectDetailClient({ slug }: ProjectDetailClientProps) 
                 rel="noopener noreferrer"
                 className="group inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-black transition-all hover:-translate-y-0.5"
               >
-                <Github size={16} />
+                <GitBranch size={16} />
                 View Source
                 <ArrowUpRight size={14} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </a>
@@ -264,7 +264,7 @@ export default function ProjectDetailClient({ slug }: ProjectDetailClientProps) 
                     rel="noopener noreferrer"
                     className="flex items-center gap-2 rounded-xl border border-[#351525]/[0.09] px-4 py-2.5 text-sm font-medium transition-all hover:border-[#A52D50] hover:bg-[#A52D50]/[0.04]"
                   >
-                    <Github size={16} className="text-[#A52D50]" />
+                    <GitBranch size={16} className="text-[#A52D50]" />
                     GitHub Repository
                   </a>
                 )}
