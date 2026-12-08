@@ -3,6 +3,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
 const navigation = [
@@ -20,9 +21,24 @@ const navigation = [
   },
 ];
 
+const observedSections = ["home", "about", "projects", "services", "testimonials", "contact"];
+
+function isNavigationItemActive(
+  href: string,
+  pathname: string,
+  activeSection: string | null
+) {
+  if (pathname === "/") {
+    return activeSection === (href === "/" ? "home" : href.slice(1));
+  }
+
+  return pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
+}
+
 export function Header() {
+  const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
+  const [activeSection, setActiveSection] = useState<string | null>(null);
   const [isScrolled, setIsScrolled] = useState(false);
 
   const burgundy = "#A52D50";
@@ -39,10 +55,11 @@ export function Header() {
   }, []);
 
   useEffect(() => {
-    const sections = navigation
-      .filter((item) => !item.external)
-      .map((item) => document.querySelector(item.href))
-      .filter((section): section is Element => section !== null);
+    if (pathname !== "/") return;
+
+    const sections = observedSections
+      .map((id) => document.getElementById(id))
+      .filter((section): section is HTMLElement => section !== null);
 
     if (!sections.length) return;
 
@@ -65,7 +82,7 @@ export function Header() {
     sections.forEach((section) => observer.observe(section));
 
     return () => observer.disconnect();
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     document.body.style.overflow = isMenuOpen ? "hidden" : "";
@@ -101,7 +118,7 @@ export function Header() {
 
         {/* Logo */}
         <Link
-          href="#home"
+          href="/"
           onClick={closeMenu}
           className="group flex shrink-0 items-center gap-3"
         >
@@ -118,12 +135,14 @@ export function Header() {
         <nav className="hidden min-w-0 flex-1 items-center justify-center gap-4 md:flex lg:gap-5 xl:gap-7 2xl:gap-8">
           {navigation.map((item) => {
             const isActive =
-              !item.external && activeSection === item.href.slice(1);
+              !item.external &&
+              isNavigationItemActive(item.href, pathname, activeSection);
 
             return (
               <Link
                 key={item.label}
                 href={item.href}
+                aria-current={isActive ? "page" : undefined}
                 target={item.external ? "_blank" : undefined}
                 rel={item.external ? "noopener noreferrer" : undefined}
                 className={`group relative flex shrink-0 items-center gap-1.5 py-3 text-[12px] font-semibold tracking-[0.15px] transition-all duration-300 lg:text-[12.5px] xl:text-[13px] ${
@@ -173,17 +192,17 @@ export function Header() {
         {/* Desktop Actions */}
         <div className="hidden shrink-0 items-center gap-5 lg:flex">
           <Link
-            href="/login"
+            href="/admin/login"
             className="text-[12px] font-semibold tracking-wide text-white/55 transition-colors duration-300 hover:text-white"
           >
             Login
           </Link>
 
           <Link
-            href="#contact"
+            href="/contact"
             className="group relative flex items-center gap-2 overflow-hidden rounded-full border border-white/20 bg-white px-5 py-3 text-[12px] font-bold tracking-wide text-black shadow-[0_4px_20px_rgba(255,255,255,0.06)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#A52D50] hover:bg-transparent hover:text-[#D77A96] hover:shadow-[0_6px_24px_rgba(165,45,80,0.16)]"
           >
-            <span>Let's Talk</span>
+            <span>Let&apos;s Talk</span>
 
             <ArrowUpRight
               size={15}
@@ -227,12 +246,14 @@ export function Header() {
           <nav className="flex flex-col">
             {navigation.map((item, index) => {
               const isActive =
-                !item.external && activeSection === item.href.slice(1);
+                !item.external &&
+                isNavigationItemActive(item.href, pathname, activeSection);
 
               return (
                 <Link
                   key={item.label}
                   href={item.href}
+                  aria-current={isActive ? "page" : undefined}
                   target={item.external ? "_blank" : undefined}
                   rel={item.external ? "noopener noreferrer" : undefined}
                   onClick={closeMenu}
@@ -262,7 +283,7 @@ export function Header() {
           {/* Mobile Actions */}
           <div className="mt-10 flex items-center gap-6">
             <Link
-              href="/login"
+              href="/admin/login"
               onClick={closeMenu}
               tabIndex={isMenuOpen ? 0 : -1}
               className="text-sm font-semibold text-white/60 transition-colors hover:text-white"
@@ -271,12 +292,12 @@ export function Header() {
             </Link>
 
             <Link
-              href="#contact"
+              href="/contact"
               onClick={closeMenu}
               tabIndex={isMenuOpen ? 0 : -1}
               className="group flex items-center gap-2 rounded-full border border-white/20 bg-white px-5 py-3 text-sm font-bold text-black transition-all duration-300 hover:border-[#A52D50] hover:bg-transparent hover:text-[#D77A96]"
             >
-              Let's Talk
+              Let&apos;s Talk
               <ArrowUpRight
                 size={16}
                 className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"

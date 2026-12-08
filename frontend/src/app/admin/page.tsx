@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { FolderGit2, MessageCircle, Eye, Star, GitFork, Plus, RefreshCw, ArrowUpRight } from "lucide-react";
+import { FolderGit2, MessageCircle, Eye, Star, RefreshCw, ArrowUpRight } from "lucide-react";
 import { apiFetch } from "@/lib/utils/api";
 
 interface Project {

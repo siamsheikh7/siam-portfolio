@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Briefcase, Calendar, Code2, Sparkles } from "lucide-react";
+import { ArrowRight, Briefcase, Calendar, Sparkles } from "lucide-react";
 import { apiFetch } from "@/lib/utils/api";
 
 interface Experience {
@@ -22,14 +22,15 @@ interface Experience {
 export default function ExperiencePageClient() {
   const [experiences, setExperiences] = useState<Experience[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     async function load() {
       try {
         const data = await apiFetch<Experience[]>("/experience?published=true");
         setExperiences(data);
-      } catch {
-        // silently fail
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Failed to load experience");
       } finally {
         setLoading(false);
       }
@@ -61,6 +62,13 @@ export default function ExperiencePageClient() {
             {Array.from({ length: 3 }).map((_, i) => (
               <div key={i} className="h-48 rounded-2xl bg-white/50 animate-pulse" />
             ))}
+          </div>
+        ) : error ? (
+          <div className="py-20 text-center">
+            <p className="text-red-500">{error}</p>
+            <p className="mt-2 text-sm text-[#351525]/50">
+              Make sure the backend server is running on port 5000.
+            </p>
           </div>
         ) : experiences.length === 0 ? (
           <div className="py-20 text-center">
@@ -126,7 +134,7 @@ export default function ExperiencePageClient() {
       <section className="mx-auto max-w-[1200px] px-5 py-16 sm:px-8 text-center">
         <h2 className="text-2xl font-bold text-[#351525] mb-4">Want to collaborate?</h2>
         <p className="text-sm text-[#351525]/60 mb-6 max-w-lg mx-auto">
-          I'm always open to new opportunities and interesting projects.
+          I&apos;m always open to new opportunities and interesting projects.
         </p>
         <Link
           href="/contact"

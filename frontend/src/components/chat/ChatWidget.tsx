@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { KeyboardEvent } from "react";
 import { Send, MessageCircle, X, Minimize2, User, Bot } from "lucide-react";
 import { apiFetch } from "@/lib/utils/api";
 
@@ -27,44 +28,28 @@ export default function ChatWidget() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
   const [conversationId, setConversationId] = useState<string | null>(null);
-  const [visitorId, setVisitorId] = useState<string>("");
   const [isSending, setIsSending] = useState(false);
-  const [isTyping, setIsTyping] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
-  const pollIntervalRef = useRef<NodeJS.Timeout | null>(null);
+  const visitorIdRef = useRef<string | null>(null);
+  const initializingRef = useRef(false);
 
-  useEffect(() => {
+  const getOrCreateVisitorId = useCallback(() => {
+    if (visitorIdRef.current) return visitorIdRef.current;
     let vid = localStorage.getItem("visitor_id");
     if (!vid) {
       vid = `visitor_${Date.now()}_${Math.random().toString(36).slice(2)}`;
       localStorage.setItem("visitor_id", vid);
     }
-    setVisitorId(vid);
+    visitorIdRef.current = vid;
+    return vid;
   }, []);
 
-  useEffect(() => {
-    if (isOpen && visitorId) {
-      initConversation();
-    }
-  }, [isOpen, visitorId]);
+  const initConversation = useCallback(async () => {
+    if (initializingRef.current) return;
+    initializingRef.current = true;
 
-  useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages]);
-
-  useEffect(() => {
-    if (isOpen && conversationId) {
-      pollIntervalRef.current = setInterval(() => {
-        fetchMessages();
-      }, 3000);
-    }
-    return () => {
-      if (pollIntervalRef.current) clearInterval(pollIntervalRef.current);
-    };
-  }, [isOpen, conversationId]);
-
-  async function initConversation() {
     try {
+      const visitorId = getOrCreateVisitorId();
       const chat = await apiFetch<Conversation>("/chat/conversations", {
         method: "POST",
         body: JSON.stringify({ visitorId }),
@@ -73,10 +58,12 @@ export default function ChatWidget() {
       setMessages(chat.messages || []);
     } catch (err) {
       console.error("Failed to init conversation:", err);
+    } finally {
+      initializingRef.current = false;
     }
-  }
+  }, [getOrCreateVisitorId]);
 
-  async function fetchMessages() {
+  const fetchMessages = useCallback(async () => {
     if (!conversationId) return;
     try {
       const chat = await apiFetch<Conversation>(`/chat/conversations/${conversationId}`);
@@ -84,7 +71,17 @@ export default function ChatWidget() {
     } catch (err) {
       console.error("Failed to fetch messages:", err);
     }
-  }
+  }, [conversationId]);
+
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages]);
+
+  useEffect(() => {
+    if (!isOpen || !conversationId) return;
+    const intervalId = window.setInterval(() => void fetchMessages(), 3000);
+    return () => window.clearInterval(intervalId);
+  }, [isOpen, conversationId, fetchMessages]);
 
   async function sendMessage() {
     if (!input.trim() || !conversationId || isSending) return;
@@ -98,7 +95,7 @@ export default function ChatWidget() {
         method: "POST",
         body: JSON.stringify({
           content,
-          senderId: visitorId,
+          senderId: getOrCreateVisitorId(),
           senderType: "visitor",
           senderName: "Visitor",
         }),
@@ -112,7 +109,7 @@ export default function ChatWidget() {
     }
   }
 
-  function handleKeyDown(e: React.KeyboardEvent) {
+  function handleKeyDown(e: KeyboardEvent<HTMLInputElement>) {
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
       sendMessage();
@@ -124,12 +121,17 @@ export default function ChatWidget() {
     return date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
   };
 
+  function openChat() {
+    setIsOpen(true);
+    if (!conversationId) void initConversation();
+  }
+
   return (
     <>
       {/* Floating Button */}
       {!isOpen && (
         <button
-          onClick={() => setIsOpen(true)}
+          onClick={openChat}
           className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#A52D50] to-[#4B071F] text-white shadow-[0_8px_30px_rgba(165,45,80,0.35)] transition-all hover:-translate-y-1 hover:shadow-[0_12px_40px_rgba(165,45,80,0.45)]"
           aria-label="Open chat"
         >
@@ -143,7 +145,7 @@ export default function ChatWidget() {
 
       {/* Chat Panel */}
       {isOpen && (
-        <div className="fixed bottom-6 right-6 z-50 flex h-[520px] w-[380px] flex-col overflow-hidden rounded-2xl border border-[#351525]/[0.09] bg-white shadow-[0_20px_60px_rgba(53,21,37,0.15)]">
+        <div className="fixed bottom-6 right-6 z-50 flex h-[520px] w-[calc(100vw-3rem)] max-w-[380px] flex-col overflow-hidden rounded-2xl border border-[#351525]/[0.09] bg-white shadow-[0_20px_60px_rgba(53,21,37,0.15)]">
           {/* Header */}
           <div className="flex items-center justify-between bg-gradient-to-r from-[#4B071F] to-[#A52D50] px-4 py-3 text-white">
             <div className="flex items-center gap-3">
@@ -225,21 +227,6 @@ export default function ChatWidget() {
               </div>
             ))}
 
-            {isTyping && (
-              <div className="flex items-center gap-2">
-                <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F5F5F5] text-[#A52D50]">
-                  <Bot size={14} />
-                </div>
-                <div className="rounded-2xl rounded-bl-md bg-[#F5F5F5] px-3.5 py-2.5">
-                  <div className="flex gap-1">
-                    <span className="h-2 w-2 animate-bounce rounded-full bg-[#A52D50]/40" style={{ animationDelay: "0ms" }} />
-                    <span className="h-2 w-2 animate-bounce rounded-full bg-[#A52D50]/40" style={{ animationDelay: "150ms" }} />
-                    <span className="h-2 w-2 animate-bounce rounded-full bg-[#A52D50]/40" style={{ animationDelay: "300ms" }} />
-                  </div>
-                </div>
-              </div>
-            )}
-
             <div ref={messagesEndRef} />
           </div>
 
@@ -258,6 +245,7 @@ export default function ChatWidget() {
               <button
                 onClick={sendMessage}
                 disabled={!input.trim() || isSending}
+                aria-label="Send message"
                 className="flex h-10 w-10 items-center justify-center rounded-full bg-[#A52D50] text-white transition-all hover:bg-[#8E2343] disabled:opacity-50"
               >
                 <Send size={16} />

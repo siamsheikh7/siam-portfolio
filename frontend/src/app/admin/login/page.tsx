@@ -26,6 +26,7 @@ export default function AdminLoginPage() {
 
       localStorage.setItem("admin_token", result.token);
       localStorage.setItem("admin_user", JSON.stringify(result.user));
+      window.dispatchEvent(new Event("admin-user-change"));
       router.push("/admin");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Login failed");

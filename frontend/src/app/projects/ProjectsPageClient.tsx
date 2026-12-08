@@ -2,8 +2,8 @@
 
 import { useEffect, useState, useMemo } from "react";
 import Link from "next/link";
-import { Search, Filter, Grid3x3, List, ArrowUpRight, GitBranch, ExternalLink, Sparkles } from "lucide-react";
-import { Project, ProjectFilters } from "@/types/project";
+import { Search, Grid3x3, List, ArrowUpRight, GitBranch, ExternalLink, Sparkles } from "lucide-react";
+import type { Project } from "@/types/project";
 import { apiFetch } from "@/lib/utils/api";
 
 const CATEGORIES = ["All", "Full-Stack", "Frontend", "Backend", "AI / ML", "E-Commerce", "Mobile", "Other"];
@@ -93,7 +93,7 @@ export default function ProjectsPageClient() {
             Projects & Experiments
           </h1>
           <p className="mt-4 max-w-2xl text-base text-white/70 sm:text-lg">
-            A collection of projects I've built — from AI platforms to web applications. Each one represents a journey of learning and problem-solving.
+            A collection of projects I&apos;ve built — from AI platforms to web applications. Each one represents a journey of learning and problem-solving.
           </p>
         </div>
       </section>

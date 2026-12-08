@@ -96,7 +96,7 @@ function TechnologyParticleAnimation() {
     let animationFrame = 0;
     let currentStage = -1;
 
-    let particles: MarbleParticle[] = [];
+    const particles: MarbleParticle[] = [];
     let imagesCache: HTMLImageElement[] = [];
 
     let disposed = false;
@@ -878,7 +878,7 @@ export function AboutSection() {
             </h3>
 
             <p className="mb-4 text-[13px] leading-7 text-[#351525]/70 sm:text-sm">
-              I'm a creative web developer passionate about building modern,
+              I&apos;m a creative web developer passionate about building modern,
               responsive and meaningful digital experiences.
             </p>
 
@@ -934,7 +934,7 @@ export function AboutSection() {
               href="#contact"
               className="group inline-flex items-center gap-3 rounded-full border border-[#A52D50]/35 bg-[#A52D50]/[0.04] px-5 py-3 text-[11px] font-semibold tracking-wide text-[#351525] transition-all duration-300 hover:-translate-y-1 hover:border-[#A52D50] hover:bg-[#A52D50]/[0.09] hover:shadow-[0_8px_30px_rgba(165,45,80,0.10)]"
             >
-              Let's Work Together
+              Let&apos;s Work Together
 
               <ArrowUpRight
                 size={15}

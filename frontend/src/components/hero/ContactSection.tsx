@@ -44,7 +44,7 @@ function EnvelopeIllustration() {
       <div className="envelope-object">
         <div className="envelope-paper">
           <Mail size={35} strokeWidth={1.6} />
-          <span>Let's connect</span>
+          <span>Let&apos;s connect</span>
         </div>
 
         <div className="envelope-back" />
@@ -111,7 +111,7 @@ export default function ContactSection() {
           </div>
 
           <h1 className="contact-title">
-            Let's Create
+            Let&apos;s Create
             <br />
             Something Great
             <br />
@@ -121,7 +121,7 @@ export default function ContactSection() {
           <p className="contact-description">
             Have a project in mind or just want to say hello?
             <br />
-            I'd love to hear from you. Let's turn your ideas
+            I&apos;d love to hear from you. Let&apos;s turn your ideas
             <br />
             into reality.
           </p>
@@ -199,7 +199,7 @@ export default function ContactSection() {
               <div className="form-heading-content">
                 <h2>Send a Message</h2>
                 <p>
-                  Fill out the form below and I'll get back to you
+                  Fill out the form below and I&apos;ll get back to you
                   as soon as possible.
                 </p>
               </div>

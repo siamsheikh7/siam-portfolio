@@ -24,32 +24,18 @@ const categoryConfig: Record<string, { label: string; icon: React.ComponentType<
   design: { label: "Design", icon: Palette },
 };
 
-const fallbackSkills: Skill[] = [
-  { _id: "1", name: "React", category: "frontend", level: 90, published: true, order: 1 },
-  { _id: "2", name: "Next.js", category: "frontend", level: 85, published: true, order: 2 },
-  { _id: "3", name: "TypeScript", category: "language", level: 80, published: true, order: 3 },
-  { _id: "4", name: "JavaScript", category: "language", level: 90, published: true, order: 4 },
-  { _id: "5", name: "Node.js", category: "backend", level: 85, published: true, order: 5 },
-  { _id: "6", name: "Express", category: "backend", level: 80, published: true, order: 6 },
-  { _id: "7", name: "MongoDB", category: "database", level: 80, published: true, order: 7 },
-  { _id: "8", name: "PostgreSQL", category: "database", level: 70, published: true, order: 8 },
-  { _id: "9", name: "Tailwind CSS", category: "frontend", level: 90, published: true, order: 9 },
-  { _id: "10", name: "Git", category: "tool", level: 85, published: true, order: 10 },
-  { _id: "11", name: "Figma", category: "design", level: 75, published: true, order: 11 },
-  { _id: "12", name: "WordPress", category: "cms", level: 70, published: true, order: 12 },
-];
-
 export default function SkillsPageClient() {
   const [skills, setSkills] = useState<Skill[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     async function load() {
       try {
         const data = await apiFetch<Skill[]>("/skills?published=true");
-        setSkills(data.length ? data : fallbackSkills);
-      } catch {
-        setSkills(fallbackSkills);
+        setSkills(data);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Failed to load skills");
       } finally {
         setLoading(false);
       }
@@ -85,6 +71,20 @@ export default function SkillsPageClient() {
             {Array.from({ length: 6 }).map((_, i) => (
               <div key={i} className="h-48 rounded-2xl bg-white/50 animate-pulse" />
             ))}
+          </div>
+        ) : error ? (
+          <div className="py-20 text-center">
+            <p className="text-red-500">{error}</p>
+            <p className="mt-2 text-sm text-[#351525]/50">
+              Make sure the backend server is running on port 5000.
+            </p>
+          </div>
+        ) : skills.length === 0 ? (
+          <div className="py-20 text-center">
+            <p className="text-lg font-semibold">No skills found</p>
+            <p className="mt-2 text-sm text-[#351525]/50">
+              Skill data will appear here once added via the admin dashboard.
+            </p>
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">

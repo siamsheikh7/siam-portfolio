@@ -376,7 +376,7 @@ export function HeroSection() {
               className="text-sm font-semibold tracking-wide transition-colors duration-1000"
               style={{ color: current.accent }}
             >
-              Hello, I'm Siam Sheikh
+              Hello, I&apos;m Siam Sheikh
             </p>
           </div>
 
@@ -414,7 +414,7 @@ export function HeroSection() {
               href="#contact"
               className="rounded-full border border-white/40 bg-white/[0.03] px-8 py-4 text-sm font-medium text-white backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:bg-white/10"
             >
-              Let's Talk
+              Let&apos;s Talk
             </a>
           </div>
 

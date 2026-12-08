@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Settings, Save, Key, Globe, Database } from "lucide-react";
+import { Save, Key, Globe, Database } from "lucide-react";
 
 export default function AdminSettingsPage() {
   const [githubToken, setGithubToken] = useState("");

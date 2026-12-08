@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
-import { Eye, Star, Home, Edit3, GitBranch, ExternalLink, RefreshCw, Search, Check, X, FolderGit2 } from "lucide-react";
+import { Star, Home, Edit3, GitBranch, ExternalLink, RefreshCw, Search, Check, X, FolderGit2 } from "lucide-react";
 import { apiFetch } from "@/lib/utils/api";
 
 interface Project {

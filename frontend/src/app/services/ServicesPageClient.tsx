@@ -119,7 +119,7 @@ export default function ServicesPageClient() {
         <div className="mt-12 rounded-2xl bg-gradient-to-r from-[#4B071F] to-[#A52D50] p-8 text-center text-white">
           <h2 className="text-2xl font-bold mb-3">Have a project in mind?</h2>
           <p className="text-sm text-white/70 mb-6 max-w-lg mx-auto">
-            Let's discuss how I can help bring your ideas to life.
+            Let&apos;s discuss how I can help bring your ideas to life.
           </p>
           <Link
             href="/contact"

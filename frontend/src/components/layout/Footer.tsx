@@ -271,7 +271,7 @@ export default function Footer() {
 
           <div className="footer-bottom">
             <div className="footer-bottom-line" />
-            <p>© {new Date().getFullYear()} Siam Sheikh. All rights reserved.</p>
+            <p>© 2026 Siam Sheikh. All rights reserved.</p>
             <div className="footer-bottom-line" />
 
             <button

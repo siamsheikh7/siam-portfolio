@@ -21,14 +21,17 @@ interface Experience {
 
 export default function AboutPageClient() {
   const [experiences, setExperiences] = useState<Experience[]>([]);
+  const [experienceError, setExperienceError] = useState<string | null>(null);
 
   useEffect(() => {
     async function load() {
       try {
         const data = await apiFetch<Experience[]>("/experience?published=true");
         setExperiences(data);
-      } catch {
-        // silently fail, use fallback
+      } catch (err) {
+        setExperienceError(
+          err instanceof Error ? err.message : "Failed to load experience"
+        );
       }
     }
     load();
@@ -49,7 +52,7 @@ export default function AboutPageClient() {
             <span className="block text-[#D77A96]">Digital Reality</span>
           </h1>
           <p className="mt-4 max-w-2xl text-base text-white/70 sm:text-lg">
-            I'm a creative full-stack developer with 5+ years of experience building modern, responsive, and meaningful digital experiences.
+            I&apos;m a creative full-stack developer with 5+ years of experience building modern, responsive, and meaningful digital experiences.
           </p>
         </div>
       </section>
@@ -60,10 +63,10 @@ export default function AboutPageClient() {
           <div>
             <h2 className="text-2xl font-bold text-[#351525] mb-4">Who I Am</h2>
             <p className="text-sm leading-7 text-[#351525]/70 mb-4">
-              I'm a creative web developer passionate about building modern, responsive, and meaningful digital experiences. From designing beautiful interfaces to developing powerful backend systems, I enjoy every step of turning an idea into something people can actually use.
+              I&apos;m a creative web developer passionate about building modern, responsive, and meaningful digital experiences. From designing beautiful interfaces to developing powerful backend systems, I enjoy every step of turning an idea into something people can actually use.
             </p>
             <p className="text-sm leading-7 text-[#351525]/70 mb-4">
-              With over 5 years of experience in the industry, I've worked on a wide range of projects — from AI-powered platforms to e-commerce solutions. My approach combines clean code, thoughtful design, and modern technology to deliver products that make a real impact.
+              With over 5 years of experience in the industry, I&apos;ve worked on a wide range of projects — from AI-powered platforms to e-commerce solutions. My approach combines clean code, thoughtful design, and modern technology to deliver products that make a real impact.
             </p>
             <p className="text-sm leading-7 text-[#351525]/70">
               I believe in building software that is not only functional but also delightful to use. Every project is an opportunity to create something meaningful.
@@ -127,12 +130,17 @@ export default function AboutPageClient() {
           </div>
         </section>
       )}
+      {experienceError && (
+        <p className="mx-auto max-w-[1200px] px-5 py-4 text-center text-sm text-red-600 sm:px-8">
+          Experience data could not be loaded: {experienceError}
+        </p>
+      )}
 
       {/* CTA */}
       <section className="mx-auto max-w-[1200px] px-5 py-16 sm:px-8 text-center">
-        <h2 className="text-2xl font-bold text-[#351525] mb-4">Let's Work Together</h2>
+        <h2 className="text-2xl font-bold text-[#351525] mb-4">Let&apos;s Work Together</h2>
         <p className="text-sm text-[#351525]/60 mb-6 max-w-lg mx-auto">
-          I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
+          I&apos;m always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
         </p>
         <Link
           href="/contact"

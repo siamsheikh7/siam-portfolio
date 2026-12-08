@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
 import {
@@ -21,31 +21,66 @@ const adminNav = [
   { label: "Settings", href: "/admin/settings", icon: Settings },
 ];
 
+type AdminUser = { name: string; email: string };
+
+function subscribeToAdminUser(onStoreChange: () => void) {
+  window.addEventListener("storage", onStoreChange);
+  window.addEventListener("admin-user-change", onStoreChange);
+
+  return () => {
+    window.removeEventListener("storage", onStoreChange);
+    window.removeEventListener("admin-user-change", onStoreChange);
+  };
+}
+
+function getAdminUserSnapshot() {
+  return localStorage.getItem("admin_user");
+}
+
+function parseAdminUser(userData: string | null): AdminUser | null {
+  if (!userData) return null;
+
+  try {
+    const user: unknown = JSON.parse(userData);
+    if (
+      typeof user === "object" &&
+      user !== null &&
+      "name" in user &&
+      typeof user.name === "string" &&
+      "email" in user &&
+      typeof user.email === "string"
+    ) {
+      return { name: user.name, email: user.email };
+    }
+    console.error("Stored admin user data has an invalid shape.");
+  } catch (error) {
+    console.error("Failed to parse stored admin user data:", error);
+  }
+
+  return null;
+}
+
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [user, setUser] = useState<{ name: string; email: string } | null>(null);
+  const userData = useSyncExternalStore(
+    subscribeToAdminUser,
+    getAdminUserSnapshot,
+    () => null
+  );
+  const user = useMemo(() => parseAdminUser(userData), [userData]);
 
   useEffect(() => {
-    const token = localStorage.getItem("admin_token");
-    const userData = localStorage.getItem("admin_user");
-    if (!token) {
-      router.push("/admin/login");
-      return;
+    if (pathname !== "/admin/login" && !localStorage.getItem("admin_token")) {
+      router.replace("/admin/login");
     }
-    if (userData) {
-      try {
-        setUser(JSON.parse(userData));
-      } catch {
-        // ignore
-      }
-    }
-  }, [router]);
+  }, [pathname, router]);
 
   function handleLogout() {
     localStorage.removeItem("admin_token");
     localStorage.removeItem("admin_user");
+    window.dispatchEvent(new Event("admin-user-change"));
     router.push("/admin/login");
   }
 

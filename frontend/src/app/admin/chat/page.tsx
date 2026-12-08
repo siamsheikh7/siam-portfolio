@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { MessageCircle, Search, CheckCheck, Archive, Send, User, Bot } from "lucide-react";
 import { apiFetch } from "@/lib/utils/api";
 
@@ -30,19 +30,14 @@ export default function AdminChatPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [reply, setReply] = useState("");
   const [loading, setLoading] = useState(true);
+  const selectedConversationIdRef = useRef<string | null>(null);
 
-  useEffect(() => {
-    loadConversations();
-    const interval = setInterval(loadConversations, 5000);
-    return () => clearInterval(interval);
-  }, []);
-
-  async function loadConversations() {
+  const loadConversations = useCallback(async () => {
     try {
       const data = await apiFetch<{ chats: ChatConversation[]; total: number }>("/chat/conversations");
       setConversations(data.chats || []);
-      if (selected) {
-        const updated = (data.chats || []).find((c) => c.conversationId === selected.conversationId);
+      if (selectedConversationIdRef.current) {
+        const updated = (data.chats || []).find((c) => c.conversationId === selectedConversationIdRef.current);
         if (updated) setSelected(updated);
       }
     } catch (err) {
@@ -50,7 +45,16 @@ export default function AdminChatPage() {
     } finally {
       setLoading(false);
     }
-  }
+  }, []);
+
+  useEffect(() => {
+    const initialLoad = window.setTimeout(() => void loadConversations(), 0);
+    const interval = window.setInterval(() => void loadConversations(), 5000);
+    return () => {
+      window.clearTimeout(initialLoad);
+      window.clearInterval(interval);
+    };
+  }, [loadConversations]);
 
   async function sendReply() {
     if (!reply.trim() || !selected) return;
@@ -89,7 +93,10 @@ export default function AdminChatPage() {
         body: JSON.stringify({ status: "archived" }),
       });
       loadConversations();
-      if (selected?.conversationId === conv.conversationId) setSelected(null);
+      if (selected?.conversationId === conv.conversationId) {
+        selectedConversationIdRef.current = null;
+        setSelected(null);
+      }
     } catch (err) {
       console.error("Failed to archive:", err);
     }
@@ -151,6 +158,7 @@ export default function AdminChatPage() {
               <button
                 key={conv.conversationId}
                 onClick={() => {
+                  selectedConversationIdRef.current = conv.conversationId;
                   setSelected(conv);
                   markRead(conv);
                 }}
