@@ -24,104 +24,35 @@ const services = [
 
 function BrandMark() {
   return (
-    <svg
-      viewBox="0 0 150 125"
-      className="footer-brand-mark"
-      fill="none"
-      aria-hidden="true"
-    >
-      <text
-        x="13"
-        y="105"
-        fill="currentColor"
-        fontFamily="Georgia, serif"
-        fontSize="112"
-        fontWeight="400"
-      >
+    <svg viewBox="0 0 150 125" className="footer-brand-mark" fill="none" aria-hidden="true">
+      <text x="13" y="105" fill="currentColor" fontFamily="Georgia, serif" fontSize="112" fontWeight="400">
         S
       </text>
-      <path
-        d="M76 91C93 66 105 37 126 8C121 37 109 68 76 91Z"
-        fill="#F5A0B5"
-      />
-      <path
-        d="M82 80L116 29M91 66L105 66M101 51L116 53M109 39L123 40"
-        stroke="#6D1735"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-      />
+      <path d="M76 91C93 66 105 37 126 8C121 37 109 68 76 91Z" fill="#F5A0B5" />
+      <path d="M82 80L116 29M91 66L105 66M101 51L116 53M109 39L123 40" stroke="#6D1735" strokeWidth="1.8" strokeLinecap="round" />
     </svg>
   );
 }
 
 function DecorativePlant({ className = "" }: { className?: string }) {
   return (
-    <svg
-      className={className}
-      viewBox="0 0 190 230"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        d="M34 213C58 160 78 104 116 18"
-        stroke="#D84D78"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-      />
-      <path
-        d="M78 120C39 121 16 98 13 68C44 68 76 85 78 120Z"
-        fill="#C52F60"
-      />
-      <path
-        d="M78 120C45 103 30 84 13 68"
-        stroke="#F18AA8"
-        strokeWidth="1.5"
-      />
-      <path
-        d="M96 83C85 47 98 22 126 8C140 39 126 70 96 83Z"
-        fill="#D83D70"
-      />
-      <path
-        d="M96 83C107 51 117 29 126 8"
-        stroke="#F49AB2"
-        strokeWidth="1.5"
-      />
-      <path
-        d="M63 157C29 153 10 169 2 197C34 205 58 188 63 157Z"
-        fill="#D63E70"
-      />
-      <path
-        d="M63 157C38 177 20 188 2 197"
-        stroke="#F49AB2"
-        strokeWidth="1.5"
-      />
-      <path
-        d="M112 127C117 93 141 77 171 82C171 114 148 135 112 127Z"
-        fill="#E6537F"
-      />
-      <path
-        d="M112 127C135 107 154 93 171 82"
-        stroke="#F49AB2"
-        strokeWidth="1.5"
-      />
-      <path
-        d="M80 184C91 151 116 139 144 150C135 180 111 195 80 184Z"
-        fill="#C92D61"
-      />
-      <path
-        d="M80 184C104 169 125 158 144 150"
-        stroke="#F49AB2"
-        strokeWidth="1.5"
-      />
+    <svg className={className} viewBox="0 0 190 230" fill="none" aria-hidden="true">
+      <path d="M34 213C58 160 78 104 116 18" stroke="#D84D78" strokeWidth="2.4" strokeLinecap="round" />
+      <path d="M78 120C39 121 16 98 13 68C44 68 76 85 78 120Z" fill="#C52F60" />
+      <path d="M78 120C45 103 30 84 13 68" stroke="#F18AA8" strokeWidth="1.5" />
+      <path d="M96 83C85 47 98 22 126 8C140 39 126 70 96 83Z" fill="#D83D70" />
+      <path d="M96 83C107 51 117 29 126 8" stroke="#F49AB2" strokeWidth="1.5" />
+      <path d="M63 157C29 153 10 169 2 197C34 205 58 188 63 157Z" fill="#D63E70" />
+      <path d="M63 157C38 177 20 188 2 197" stroke="#F49AB2" strokeWidth="1.5" />
+      <path d="M112 127C117 93 141 77 171 82C171 114 148 135 112 127Z" fill="#E6537F" />
+      <path d="M112 127C135 107 154 93 171 82" stroke="#F49AB2" strokeWidth="1.5" />
+      <path d="M80 184C91 151 116 139 144 150C135 180 111 195 80 184Z" fill="#C92D61" />
+      <path d="M80 184C104 169 125 158 144 150" stroke="#F49AB2" strokeWidth="1.5" />
     </svg>
   );
 }
 
-function SocialIcon({
-  type,
-}: {
-  type: "github" | "linkedin" | "facebook" | "youtube" | "x";
-}) {
+function SocialIcon({ type }: { type: "github" | "linkedin" | "facebook" | "youtube" | "x" }) {
   const common = {
     width: 22,
     height: 22,
@@ -167,22 +98,8 @@ function SocialIcon({
 function MailIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <rect
-        x="2.5"
-        y="4.5"
-        width="19"
-        height="15"
-        rx="2"
-        stroke="currentColor"
-        strokeWidth="2"
-      />
-      <path
-        d="m3.5 6 8.5 7 8.5-7"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+      <rect x="2.5" y="4.5" width="19" height="15" rx="2" stroke="currentColor" strokeWidth="2" />
+      <path d="m3.5 6 8.5 7 8.5-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -214,16 +131,8 @@ export default function Footer() {
   };
 
   const socialLinks = [
-    {
-      type: "github" as const,
-      label: "GitHub",
-      href: "https://github.com/siamsheikh7",
-    },
-    {
-      type: "linkedin" as const,
-      label: "LinkedIn",
-      href: "https://www.linkedin.com/in/siam-sheikh/",
-    },
+    { type: "github" as const, label: "GitHub", href: "https://github.com/siamsheikh7" },
+    { type: "linkedin" as const, label: "LinkedIn", href: "https://www.linkedin.com/in/siam-sheikh/" },
     { type: "facebook" as const, label: "Facebook", href: "#" },
     { type: "youtube" as const, label: "YouTube", href: "#" },
     { type: "x" as const, label: "X", href: "#" },
@@ -231,7 +140,6 @@ export default function Footer() {
 
   return (
     <footer className="portfolio-footer">
-      {/* Newsletter */}
       <section className="footer-newsletter">
         <div className="newsletter-inner">
           <DecorativePlant className="newsletter-plant" />
@@ -244,9 +152,7 @@ export default function Footer() {
 
           <form className="newsletter-form" onSubmit={handleSubscribe}>
             <div className="newsletter-input-wrap">
-              <span className="newsletter-mail-icon">
-                <MailIcon />
-              </span>
+              <span className="newsletter-mail-icon"><MailIcon /></span>
               <input
                 type="email"
                 name="newsletter-email"
@@ -262,28 +168,15 @@ export default function Footer() {
           </form>
         </div>
 
-        <svg
-          className="newsletter-wave"
-          viewBox="0 0 1440 180"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M0 34C210 2 365 155 650 142C925 130 1135 10 1440 30V180H0V34Z"
-            fill="#C63B68"
-          />
-          <path
-            d="M0 51C210 18 365 169 650 157C925 145 1135 27 1440 47V180H0V51Z"
-            fill="#4B071F"
-          />
+        <svg className="newsletter-wave" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 34C210 2 365 155 650 142C925 130 1135 10 1440 30V180H0V34Z" fill="#C63B68" />
+          <path d="M0 51C210 18 365 169 650 157C925 145 1135 27 1440 47V180H0V51Z" fill="#4B071F" />
         </svg>
       </section>
 
-      {/* Main Footer */}
       <div className="footer-main">
         <div className="footer-main-inner">
           <div className="footer-grid">
-            {/* Brand */}
             <div className="footer-brand-column">
               <Link href="/" className="footer-brand" aria-label="Siam Sheikh home">
                 <BrandMark />
@@ -293,8 +186,7 @@ export default function Footer() {
               <p className="footer-role">Developer&nbsp; · &nbsp;Designer&nbsp; · &nbsp;Creator</p>
 
               <p className="footer-description">
-                Turning ideas into digital experiences with passion and
-                creativity.
+                Turning ideas into digital experiences with passion and creativity.
               </p>
 
               <span className="footer-small-line" />
@@ -317,7 +209,6 @@ export default function Footer() {
               </div>
             </div>
 
-            {/* Quick Links */}
             <div className="footer-column footer-quick-links">
               <h3>Quick Links</h3>
               <ul>
@@ -332,7 +223,6 @@ export default function Footer() {
               </ul>
             </div>
 
-            {/* Services */}
             <div className="footer-column footer-services">
               <h3>Services</h3>
               <ul>
@@ -344,15 +234,12 @@ export default function Footer() {
               </ul>
             </div>
 
-            {/* Contact */}
             <div className="footer-column footer-contact">
               <h3>Contact Info</h3>
 
               <div className="footer-contact-list">
                 <a href={`mailto:${EMAIL}`} className="footer-contact-item">
-                  <span className="contact-icon contact-envelope">
-                    <MailIcon />
-                  </span>
+                  <span className="contact-icon contact-envelope"><MailIcon /></span>
                   <span>{EMAIL}</span>
                 </a>
 
@@ -382,7 +269,6 @@ export default function Footer() {
 
           <DecorativePlant className="footer-main-plant" />
 
-          {/* Bottom Bar */}
           <div className="footer-bottom">
             <div className="footer-bottom-line" />
             <p>© {new Date().getFullYear()} Siam Sheikh. All rights reserved.</p>
@@ -395,13 +281,7 @@ export default function Footer() {
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             >
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path
-                  d="M12 19V5M5.5 11.5 12 5l6.5 6.5"
-                  stroke="currentColor"
-                  strokeWidth="2.4"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
+                <path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </button>
           </div>
@@ -418,20 +298,14 @@ export default function Footer() {
           color: #fff0f3;
         }
 
-        /* Newsletter area */
+        /* Newsletter */
         .footer-newsletter {
           position: relative;
           z-index: 2;
-          min-height: 330px;
-          padding: 76px 6% 115px;
+          min-height: 270px;
+          padding: 52px 6% 88px;
           color: #4b071f;
-          background: linear-gradient(
-  110deg,
-  #F5F5F5 0%,
-  #F5F5F5 65%,
-  #F0ECEE 100%
-);
-            
+          background: linear-gradient(110deg, #F5F5F5 0%, #F5F5F5 65%, #F0ECEE 100%);
         }
 
         .newsletter-inner {
@@ -440,7 +314,7 @@ export default function Footer() {
           display: grid;
           grid-template-columns: minmax(390px, 0.9fr) minmax(420px, 1.1fr);
           align-items: center;
-          gap: 50px;
+          gap: 28px;
           width: min(1300px, 100%);
           margin: 0 auto;
         }
@@ -470,7 +344,7 @@ export default function Footer() {
         }
 
         .newsletter-copy p {
-          margin: 14px 0 0;
+          margin: 10px 0 0;
           color: #5a1a30;
           font-size: clamp(14px, 1.2vw, 18px);
           line-height: 1.45;
@@ -498,9 +372,7 @@ export default function Footer() {
           border: 1.8px solid #d96c8c;
           border-radius: 60px;
           background: rgba(255, 248, 249, 0.78);
-          box-shadow:
-            0 12px 30px rgba(139, 31, 65, 0.08),
-            inset 0 0 0 1px rgba(255, 255, 255, 0.65);
+          box-shadow: 0 12px 30px rgba(139, 31, 65, 0.08), inset 0 0 0 1px rgba(255, 255, 255, 0.65);
           transition: border-color 0.3s ease, box-shadow 0.3s ease;
         }
 
@@ -578,10 +450,10 @@ export default function Footer() {
           left: 0;
           display: block;
           width: 100%;
-          height: 160px;
+          height: 130px;
         }
 
-        /* Main burgundy area */
+        /* Main Footer */
         .footer-main {
           position: relative;
           z-index: 1;
@@ -597,7 +469,7 @@ export default function Footer() {
           position: relative;
           width: min(1450px, 100%);
           margin: 0 auto;
-          padding: 32px 5.8% 0;
+          padding: 20px 5.8% 0;
         }
 
         .footer-grid {
@@ -605,9 +477,9 @@ export default function Footer() {
           z-index: 2;
           display: grid;
           grid-template-columns: 1.22fr 0.8fr 0.92fr 1.25fr;
-          gap: clamp(28px, 4vw, 68px);
-          min-height: 425px;
-          padding: 0 0 42px;
+          gap: clamp(22px, 3vw, 42px);
+          min-height: 340px;
+          padding: 0 0 24px;
         }
 
         .footer-brand-column {
@@ -646,7 +518,7 @@ export default function Footer() {
 
         .footer-description {
           max-width: 300px;
-          margin: 30px 0 0;
+          margin: 18px 0 0;
           color: #f4dce3;
           font-size: 17px;
           line-height: 1.42;
@@ -656,7 +528,7 @@ export default function Footer() {
           display: block;
           width: 84px;
           height: 1px;
-          margin: 22px 0 23px;
+          margin: 15px 0;
           background: #f4b2c4;
           opacity: 0.9;
         }
@@ -664,7 +536,7 @@ export default function Footer() {
         .footer-socials {
           display: flex;
           align-items: center;
-          gap: 22px;
+          gap: 18px;
         }
 
         .footer-socials a {
@@ -675,11 +547,7 @@ export default function Footer() {
           border-radius: 50%;
           color: #4b071f;
           background: #f4b3c5;
-          transition:
-            transform 0.3s ease,
-            color 0.3s ease,
-            background 0.3s ease,
-            box-shadow 0.3s ease;
+          transition: transform 0.3s ease, color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
         }
 
         .footer-socials a:hover {
@@ -697,11 +565,11 @@ export default function Footer() {
         .footer-column {
           position: relative;
           z-index: 2;
-          padding-top: 62px;
+          padding-top: 42px;
         }
 
         .footer-column h3 {
-          margin: 0 0 27px;
+          margin: 0 0 19px;
           color: #fff4f6;
           font-size: 25px;
           font-weight: 600;
@@ -712,7 +580,7 @@ export default function Footer() {
         .footer-column ul {
           display: flex;
           flex-direction: column;
-          gap: 14px;
+          gap: 10px;
           margin: 0;
           padding: 0;
           list-style: none;
@@ -757,13 +625,13 @@ export default function Footer() {
         .footer-contact-list {
           display: flex;
           flex-direction: column;
-          gap: 21px;
+          gap: 15px;
         }
 
         .footer-contact-item {
           display: flex;
           align-items: center;
-          gap: 18px;
+          gap: 14px;
           min-width: 0;
           color: #edcbd5;
           font-size: 16px;
@@ -804,7 +672,7 @@ export default function Footer() {
         .footer-main-plant {
           position: absolute;
           z-index: 1;
-          top: 38px;
+          top: 25px;
           right: -65px;
           width: 220px;
           height: 270px;
@@ -820,7 +688,7 @@ export default function Footer() {
           align-items: center;
           justify-content: center;
           gap: 30px;
-          min-height: 105px;
+          min-height: 78px;
           border-top: 1px solid rgba(247, 175, 194, 0.25);
         }
 
@@ -852,10 +720,7 @@ export default function Footer() {
           background: #c63b68;
           cursor: pointer;
           transform: translateY(-50%);
-          transition:
-            background 0.25s ease,
-            transform 0.25s ease,
-            box-shadow 0.25s ease;
+          transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
         }
 
         .back-to-top:hover {
@@ -872,13 +737,12 @@ export default function Footer() {
         /* Tablet */
         @media (max-width: 1100px) {
           .footer-newsletter {
-            padding-right: 5%;
-            padding-left: 5%;
+            padding: 42px 5% 85px;
           }
 
           .newsletter-inner {
             grid-template-columns: 1fr 1.1fr;
-            gap: 25px;
+            gap: 20px;
           }
 
           .newsletter-copy {
@@ -907,7 +771,8 @@ export default function Footer() {
 
           .footer-grid {
             grid-template-columns: 1.1fr 0.8fr 0.9fr 1.15fr;
-            gap: 25px;
+            gap: 20px;
+            min-height: 320px;
           }
 
           .footer-column h3 {
@@ -943,14 +808,14 @@ export default function Footer() {
         @media (max-width: 760px) {
           .footer-newsletter {
             min-height: auto;
-            padding: 55px 22px 115px;
+            padding: 42px 22px 100px;
           }
 
           .newsletter-inner {
             display: flex;
             flex-direction: column;
             align-items: stretch;
-            gap: 28px;
+            gap: 20px;
           }
 
           .newsletter-copy {
@@ -1008,17 +873,18 @@ export default function Footer() {
           }
 
           .newsletter-wave {
-            height: 100px;
+            height: 85px;
           }
 
           .footer-main-inner {
-            padding: 25px 25px 0;
+            padding: 18px 25px 0;
           }
 
           .footer-grid {
             grid-template-columns: 1fr 1fr;
-            gap: 42px 28px;
-            padding-bottom: 35px;
+            gap: 30px 24px;
+            min-height: auto;
+            padding-bottom: 25px;
           }
 
           .footer-brand-column {
@@ -1040,12 +906,12 @@ export default function Footer() {
 
           .footer-description {
             max-width: 350px;
-            margin-top: 18px;
+            margin-top: 14px;
             font-size: 17px;
           }
 
           .footer-small-line {
-            margin: 16px 0;
+            margin: 13px 0;
           }
 
           .footer-socials {
@@ -1057,13 +923,13 @@ export default function Footer() {
           }
 
           .footer-column h3 {
-            margin-bottom: 19px;
+            margin-bottom: 15px;
             font-size: 23px;
             white-space: normal;
           }
 
           .footer-column ul {
-            gap: 12px;
+            gap: 10px;
           }
 
           .footer-column li,
@@ -1077,7 +943,7 @@ export default function Footer() {
           }
 
           .footer-contact-list {
-            gap: 15px;
+            gap: 12px;
           }
 
           .footer-main-plant {
@@ -1089,7 +955,7 @@ export default function Footer() {
           }
 
           .footer-bottom {
-            min-height: 95px;
+            min-height: 75px;
             justify-content: flex-start;
             padding-right: 65px;
             gap: 0;
@@ -1149,7 +1015,7 @@ export default function Footer() {
           }
 
           .footer-grid {
-            gap: 35px 18px;
+            gap: 25px 18px;
           }
 
           .footer-column h3 {
