@@ -11,9 +11,7 @@ import {
   Sparkles,
 } from "lucide-react";
 
-// =============================================
-// TECHNOLOGIES — 4 ICONS, 2 PHASES
-// =============================================
+
 
 const technologyPairs = [
   [
@@ -73,9 +71,7 @@ type MarbleParticle = {
   formed: boolean;
 };
 
-// =============================================
-// TECHNOLOGY PARTICLE ANIMATION
-// =============================================
+
 
 function TechnologyParticleAnimation() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -109,9 +105,6 @@ function TechnologyParticleAnimation() {
 
     let backgroundGlow: CanvasGradient | null = null;
 
-    // =========================================
-    // ANIMATION SETTINGS
-    // =========================================
 
     const TOTAL_STAGES = 2;
 
@@ -127,9 +120,7 @@ function TechnologyParticleAnimation() {
       "(prefers-reduced-motion: reduce)"
     );
 
-    // =========================================
-    // CANVAS RESIZE
-    // =========================================
+   
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
@@ -183,9 +174,7 @@ function TechnologyParticleAnimation() {
 
     resizeObserver.observe(canvas);
 
-    // =========================================
-    // IMAGE LOADING
-    // =========================================
+
 
     const loadImage = (src: string) =>
       new Promise<HTMLImageElement>((resolve) => {
@@ -203,9 +192,7 @@ function TechnologyParticleAnimation() {
       .flat()
       .map((tech) => loadImage(tech.icon));
 
-    // =========================================
-    // FULL WEBSITE DESIGN
-    // =========================================
+ 
 
     const createWebsiteTargets = (
       half: "top" | "bottom"
