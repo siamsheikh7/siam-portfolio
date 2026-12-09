@@ -2,7 +2,7 @@ import { Router } from "express";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { projectService } from "../services/project.service.js";
 import { AppError } from "../utils/appError.js";
-import { requireAuth } from "../middleware/auth.middleware.js";
+import { requireAdmin } from "../middleware/auth.middleware.js";
 
 const router = Router();
 
@@ -31,7 +31,7 @@ router.get("/related/:slug", asyncHandler(async (req, res) => {
 }));
 
 // Admin routes (placeholder - add auth middleware later)
-router.post("/", requireAuth, asyncHandler(async (req, res) => {
+router.post("/", requireAdmin, asyncHandler(async (req, res) => {
   const project = await projectService.create(req.body);
   res.status(201).json({ success: true, data: project });
 }));

@@ -28,3 +28,33 @@ export const requireAuth = async (
     next(new AppError("Invalid or expired authentication token", 401));
   }
 };
+
+export const requireAdmin = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  await requireAuth(req, res, async (authError?: unknown) => {
+    if (authError) {
+      next(authError as Error);
+      return;
+    }
+
+    try {
+      const authorization = req.get("authorization");
+      const token = authorization?.startsWith("Bearer ") ? authorization.slice(7) : "";
+      const user = await authService.verifyToken(token);
+      if (user.role !== "admin") {
+        next(new AppError("Admin access required", 403));
+        return;
+      }
+      next();
+    } catch (error) {
+      if (error instanceof AppError) {
+        next(error);
+        return;
+      }
+      next(new AppError("Invalid or expired authentication token", 401));
+    }
+  });
+};

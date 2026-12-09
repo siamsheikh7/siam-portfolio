@@ -51,6 +51,9 @@ export const authService = {
     if (!user.isActive) {
       throw new AppError("Account is deactivated", 403);
     }
+    if (user.role !== "admin") {
+      throw new AppError("Admin access required", 403);
+    }
 
     const isMatch = await user.comparePassword(input.password);
     if (!isMatch) {

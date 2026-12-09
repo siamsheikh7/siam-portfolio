@@ -54,7 +54,6 @@ userSchema.methods.comparePassword = async function (
   return false;
 };
 
-userSchema.index({ email: 1 });
 userSchema.index({ role: 1 });
 
 export const User: Model<IUser> =

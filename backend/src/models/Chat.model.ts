@@ -40,7 +40,7 @@ const messageSchema = new Schema<IMessage>(
 
 const chatSchema = new Schema<IChat>(
   {
-    conversationId: { type: String, required: true, unique: true, index: true },
+    conversationId: { type: String, required: true, unique: true },
     visitorName: { type: String },
     visitorEmail: { type: String },
     visitorId: { type: String },

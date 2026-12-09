@@ -27,7 +27,7 @@ export interface IGitHubSync extends Document {
 
 const githubSyncSchema = new Schema<IGitHubSync>(
   {
-    repoId: { type: Number, required: true, unique: true, index: true },
+    repoId: { type: Number, required: true, unique: true },
     name: { type: String, required: true },
     fullName: { type: String, required: true },
     description: { type: String },

@@ -12,6 +12,8 @@ const envSchema = z.object({
   GITHUB_USERNAME: z.string().default("siamsheikh7"),
   VERCEL_TOKEN: z.string().default(""),
   VERCEL_TEAM_ID: z.string().default(""),
+  BOOTSTRAP_ADMIN_EMAIL: z.string().email().optional().or(z.literal("")).default(""),
+  BOOTSTRAP_ADMIN_PASSWORD: z.string().min(8).optional().or(z.literal("")).default(""),
   RATE_LIMIT_WINDOW_MS: z.coerce.number().default(15 * 60 * 1000),
   RATE_LIMIT_MAX: z.coerce.number().default(100),
 });

@@ -15,7 +15,7 @@ export interface IVercelSync extends Document {
 
 const vercelSyncSchema = new Schema<IVercelSync>(
   {
-    projectId: { type: String, required: true, unique: true, index: true },
+    projectId: { type: String, required: true, unique: true },
     name: { type: String, required: true },
     productionUrl: { type: String },
     deploymentUrl: { type: String },

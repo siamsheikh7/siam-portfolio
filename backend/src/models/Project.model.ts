@@ -71,7 +71,6 @@ const projectSchema = new Schema<IProject>(
   { timestamps: true }
 );
 
-projectSchema.index({ slug: 1 }, { unique: true });
 projectSchema.index({ published: 1, featured: 1 });
 projectSchema.index({ category: 1 });
 projectSchema.index({ technologies: 1 });

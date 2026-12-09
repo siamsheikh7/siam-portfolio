@@ -13,7 +13,6 @@ const newsletterSchema = new Schema<INewsletter>(
   { timestamps: true }
 );
 
-newsletterSchema.index({ email: 1 }, { unique: true });
 
 export const Newsletter: Model<INewsletter> =
   (mongoose.models.Newsletter as Model<INewsletter>) ||
