@@ -30,17 +30,20 @@ export default function AdminChatPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [reply, setReply] = useState("");
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const selectedConversationIdRef = useRef<string | null>(null);
 
   const loadConversations = useCallback(async () => {
     try {
       const data = await apiFetch<{ chats: ChatConversation[]; total: number }>("/chat/conversations");
       setConversations(data.chats || []);
+      setError(null);
       if (selectedConversationIdRef.current) {
         const updated = (data.chats || []).find((c) => c.conversationId === selectedConversationIdRef.current);
         if (updated) setSelected(updated);
       }
     } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to load conversations");
       console.error("Failed to load conversations:", err);
     } finally {
       setLoading(false);
@@ -148,6 +151,10 @@ export default function AdminChatPage() {
               {Array.from({ length: 5 }).map((_, i) => (
                 <div key={i} className="h-16 rounded-xl bg-[#F5F5F5] animate-pulse" />
               ))}
+            </div>
+          ) : error ? (
+            <div className="p-4 text-sm text-red-600" role="alert">
+              {error}
             </div>
           ) : filtered.length === 0 ? (
             <div className="p-8 text-center text-sm text-[#351525]/50">

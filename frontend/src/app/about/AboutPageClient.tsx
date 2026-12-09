@@ -131,7 +131,7 @@ export default function AboutPageClient() {
         </section>
       )}
       {experienceError && (
-        <p className="mx-auto max-w-[1200px] px-5 py-4 text-center text-sm text-red-600 sm:px-8">
+        <p className="mx-auto max-w-[1200px] px-5 py-4 text-center text-sm text-red-600 sm:px-8" role="alert">
           Experience data could not be loaded: {experienceError}
         </p>
       )}

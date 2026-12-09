@@ -74,9 +74,9 @@ export default function SkillsPageClient() {
           </div>
         ) : error ? (
           <div className="py-20 text-center">
-            <p className="text-red-500">{error}</p>
+            <p className="text-red-500" role="alert">{error}</p>
             <p className="mt-2 text-sm text-[#351525]/50">
-              Make sure the backend server is running on port 5000.
+              Check the backend service and MongoDB connection.
             </p>
           </div>
         ) : skills.length === 0 ? (

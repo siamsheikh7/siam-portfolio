@@ -9,11 +9,19 @@ export async function apiFetch<T>(endpoint: string, options?: RequestInit): Prom
     headers.set("Content-Type", "application/json");
   }
 
-  const res = await fetch(`${API_BASE}${endpoint}`, {
-    ...options,
-    headers,
-    signal: options?.signal ?? AbortSignal.timeout(15_000),
-  });
+  let res: Response;
+  try {
+    res = await fetch(`${API_BASE}${endpoint}`, {
+      ...options,
+      headers,
+      signal: options?.signal ?? AbortSignal.timeout(15_000),
+    });
+  } catch (error) {
+    if (error instanceof Error && error.name === "TimeoutError") {
+      throw new Error("The server took too long to respond.");
+    }
+    throw error;
+  }
 
   const data = await res.json();
 

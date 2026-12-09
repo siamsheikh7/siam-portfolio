@@ -60,7 +60,7 @@ export default function ProjectDetailClient({ slug }: ProjectDetailClientProps) 
     return (
       <main className="min-h-screen bg-[#F5F5F5] flex items-center justify-center">
         <div className="text-center">
-          <p className="text-lg font-semibold text-red-500">
+          <p className="text-lg font-semibold text-red-500" role="alert">
             {error || "Project not found"}
           </p>
           <Link href="/projects" className="mt-4 inline-block text-[#A52D50] underline">

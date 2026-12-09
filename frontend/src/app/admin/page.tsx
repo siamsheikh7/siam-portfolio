@@ -29,6 +29,7 @@ export default function AdminDashboard() {
   const [stats, setStats] = useState<Stats | null>(null);
   const [loading, setLoading] = useState(true);
   const [syncing, setSyncing] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     loadData();
@@ -36,29 +37,21 @@ export default function AdminDashboard() {
 
   async function loadData() {
     setLoading(true);
+    setError(null);
     try {
       const projs = await apiFetch<Project[]>("/projects");
       setProjects(projs);
 
-      try {
-        const unread = await apiFetch<{ count: number }>("/chat/unread-count");
-        setStats({
-          totalProjects: projs.length,
-          publishedProjects: projs.filter((p) => p.published).length,
-          featuredProjects: projs.filter((p) => p.featured).length,
-          totalConversations: 0,
-          unreadMessages: unread.count,
-        });
-      } catch {
-        setStats({
-          totalProjects: projs.length,
-          publishedProjects: projs.filter((p) => p.published).length,
-          featuredProjects: projs.filter((p) => p.featured).length,
-          totalConversations: 0,
-          unreadMessages: 0,
-        });
-      }
+      const unread = await apiFetch<{ count: number }>("/chat/unread-count");
+      setStats({
+        totalProjects: projs.length,
+        publishedProjects: projs.filter((p) => p.published).length,
+        featuredProjects: projs.filter((p) => p.featured).length,
+        totalConversations: 0,
+        unreadMessages: unread.count,
+      });
     } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to load dashboard");
       console.error("Failed to load data:", err);
     } finally {
       setLoading(false);
@@ -71,6 +64,7 @@ export default function AdminDashboard() {
       await apiFetch("/github/sync", { method: "POST" });
       await loadData();
     } catch (err) {
+      setError(err instanceof Error ? err.message : "GitHub sync failed");
       console.error("GitHub sync failed:", err);
     } finally {
       setSyncing(false);
@@ -83,6 +77,7 @@ export default function AdminDashboard() {
       await apiFetch("/vercel/sync", { method: "POST" });
       await loadData();
     } catch (err) {
+      setError(err instanceof Error ? err.message : "Vercel sync failed");
       console.error("Vercel sync failed:", err);
     } finally {
       setSyncing(false);
@@ -98,6 +93,20 @@ export default function AdminDashboard() {
             <div key={i} className="h-28 rounded-2xl bg-white animate-pulse" />
           ))}
         </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="rounded-2xl border border-red-200 bg-red-50 p-6 text-center">
+        <p className="text-sm text-red-700" role="alert">{error}</p>
+        <button
+          onClick={loadData}
+          className="mt-4 rounded-lg bg-[#A52D50] px-4 py-2 text-sm font-semibold text-white"
+        >
+          Retry
+        </button>
       </div>
     );
   }

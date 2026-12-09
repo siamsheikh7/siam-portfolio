@@ -33,6 +33,7 @@ export default function AdminProjectsPage() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editForm, setEditForm] = useState<Partial<Project>>({});
   const [syncing, setSyncing] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     loadProjects();
@@ -40,10 +41,12 @@ export default function AdminProjectsPage() {
 
   async function loadProjects() {
     setLoading(true);
+    setError(null);
     try {
       const data = await apiFetch<Project[]>("/projects");
       setProjects(data);
     } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to load projects");
       console.error("Failed to load projects:", err);
     } finally {
       setLoading(false);
@@ -57,6 +60,7 @@ export default function AdminProjectsPage() {
       await apiFetch("/vercel/sync", { method: "POST" });
       await loadProjects();
     } catch (err) {
+      setError(err instanceof Error ? err.message : "Project sync failed");
       console.error("Sync failed:", err);
     } finally {
       setSyncing(false);
@@ -71,6 +75,7 @@ export default function AdminProjectsPage() {
       });
       loadProjects();
     } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to update project");
       console.error("Failed to toggle publish:", err);
     }
   }
@@ -83,6 +88,7 @@ export default function AdminProjectsPage() {
       });
       loadProjects();
     } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to update project");
       console.error("Failed to toggle featured:", err);
     }
   }
@@ -95,6 +101,7 @@ export default function AdminProjectsPage() {
       });
       loadProjects();
     } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to update project");
       console.error("Failed to toggle homepage:", err);
     }
   }
@@ -109,6 +116,7 @@ export default function AdminProjectsPage() {
       setEditForm({});
       loadProjects();
     } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to save project");
       console.error("Failed to save:", err);
     }
   }
@@ -166,6 +174,15 @@ export default function AdminProjectsPage() {
           </button>
         </div>
       </div>
+
+      {error && (
+        <div className="flex items-center justify-between gap-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
+          <span>{error}</span>
+          <button onClick={loadProjects} className="font-semibold underline">
+            Retry
+          </button>
+        </div>
+      )}
 
       <div className="space-y-3">
         {filtered.map((project) => (
@@ -314,7 +331,7 @@ export default function AdminProjectsPage() {
             )}
           </div>
         ))}
-        {filtered.length === 0 && (
+        {filtered.length === 0 && !error && (
           <div className="py-12 text-center text-sm text-[#351525]/50">
             No projects found. Sync GitHub to get started.
           </div>
