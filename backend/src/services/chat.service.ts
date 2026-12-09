@@ -81,8 +81,7 @@ export const chatService = {
       Chat.find(filter)
         .sort({ lastMessageAt: -1 })
         .limit(limit)
-        .skip(skip)
-        .select("-messages"),
+        .skip(skip),
       Chat.countDocuments(filter),
     ]);
 

@@ -2,7 +2,7 @@ import { Router } from "express";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { skillService } from "../services/skill.service.js";
 import { AppError } from "../utils/appError.js";
-import { requireAuth } from "../middleware/auth.middleware.js";
+import { requireAdmin } from "../middleware/auth.middleware.js";
 
 const router = Router();
 
@@ -20,17 +20,17 @@ router.get("/:id", asyncHandler(async (req, res) => {
   res.status(200).json({ success: true, data: skill });
 }));
 
-router.post("/", requireAuth, asyncHandler(async (req, res) => {
+router.post("/", requireAdmin, asyncHandler(async (req, res) => {
   const skill = await skillService.create(req.body);
   res.status(201).json({ success: true, data: skill });
 }));
 
-router.put("/:id", requireAuth, asyncHandler(async (req, res) => {
+router.put("/:id", requireAdmin, asyncHandler(async (req, res) => {
   const skill = await skillService.update(req.params.id as string, req.body);
   res.status(200).json({ success: true, data: skill });
 }));
 
-router.delete("/:id", requireAuth, asyncHandler(async (req, res) => {
+router.delete("/:id", requireAdmin, asyncHandler(async (req, res) => {
   const skill = await skillService.delete(req.params.id as string);
   res.status(200).json({ success: true, data: skill });
 }));

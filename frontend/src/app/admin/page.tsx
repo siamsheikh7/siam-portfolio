@@ -39,7 +39,8 @@ export default function AdminDashboard() {
     setLoading(true);
     setError(null);
     try {
-      const projs = await apiFetch<Project[]>("/projects");
+      const projectData = await apiFetch<{ projects: Project[]; total: number }>("/projects");
+      const projs = projectData.projects || [];
       setProjects(projs);
 
       const unread = await apiFetch<{ count: number }>("/chat/unread-count");

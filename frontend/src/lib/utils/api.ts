@@ -8,6 +8,12 @@ export async function apiFetch<T>(endpoint: string, options?: RequestInit): Prom
   ) {
     headers.set("Content-Type", "application/json");
   }
+  if (typeof window !== "undefined") {
+    const token = window.localStorage.getItem("admin_token");
+    if (token && !headers.has("Authorization")) {
+      headers.set("Authorization", `Bearer ${token}`);
+    }
+  }
 
   let res: Response;
   try {

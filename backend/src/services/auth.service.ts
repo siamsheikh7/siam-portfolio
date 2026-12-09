@@ -16,6 +16,19 @@ interface LoginInput {
 }
 
 export const authService = {
+  async bootstrapAdmin() {
+    if (!env.BOOTSTRAP_ADMIN_EMAIL || !env.BOOTSTRAP_ADMIN_PASSWORD) return null;
+
+    const existing = await User.findOne({ email: env.BOOTSTRAP_ADMIN_EMAIL.toLowerCase() });
+    if (existing) return existing.role === "admin" ? existing : null;
+
+    return User.create({
+      name: "Siam Sheikh",
+      email: env.BOOTSTRAP_ADMIN_EMAIL.toLowerCase(),
+      password: env.BOOTSTRAP_ADMIN_PASSWORD,
+      role: "admin",
+    });
+  },
   async register(input: RegisterInput) {
     const existing = await User.findOne({ email: input.email.toLowerCase() });
     if (existing) {

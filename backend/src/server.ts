@@ -1,10 +1,12 @@
 import app from "./app.js";
 import { env } from "./config/env.js";
 import { connectDatabase, disconnectDatabase } from "./config/database.js";
+import { authService } from "./services/auth.service.js";
 
 const startServer = async (): Promise<void> => {
   try {
     await connectDatabase();
+    await authService.bootstrapAdmin();
 
     const server = app.listen(env.PORT, () => {
       console.log(`Siam Port API running at http://localhost:${env.PORT}`);

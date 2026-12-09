@@ -36,32 +36,32 @@ router.post("/", requireAdmin, asyncHandler(async (req, res) => {
   res.status(201).json({ success: true, data: project });
 }));
 
-router.get("/:id", asyncHandler(async (req, res) => {
+router.get("/:id", requireAdmin, asyncHandler(async (req, res) => {
   const project = await projectService.getById(req.params.id as string);
   res.status(200).json({ success: true, data: project });
 }));
 
-router.put("/:id", requireAuth, asyncHandler(async (req, res) => {
+router.put("/:id", requireAdmin, asyncHandler(async (req, res) => {
   const project = await projectService.update(req.params.id as string, req.body);
   res.status(200).json({ success: true, data: project });
 }));
 
-router.delete("/:id", requireAuth, asyncHandler(async (req, res) => {
+router.delete("/:id", requireAdmin, asyncHandler(async (req, res) => {
   const project = await projectService.delete(req.params.id as string);
   res.status(200).json({ success: true, data: project });
 }));
 
-router.patch("/:id/publish", requireAuth, asyncHandler(async (req, res) => {
+router.patch("/:id/publish", requireAdmin, asyncHandler(async (req, res) => {
   const project = await projectService.setPublishStatus(req.params.id as string, req.body.published);
   res.status(200).json({ success: true, data: project });
 }));
 
-router.patch("/:id/featured", requireAuth, asyncHandler(async (req, res) => {
+router.patch("/:id/featured", requireAdmin, asyncHandler(async (req, res) => {
   const project = await projectService.setFeatured(req.params.id as string, req.body.featured);
   res.status(200).json({ success: true, data: project });
 }));
 
-router.patch("/:id/homepage", requireAuth, asyncHandler(async (req, res) => {
+router.patch("/:id/homepage", requireAdmin, asyncHandler(async (req, res) => {
   const project = await projectService.setHomepage(req.params.id as string, req.body.homepage);
   res.status(200).json({ success: true, data: project });
 }));

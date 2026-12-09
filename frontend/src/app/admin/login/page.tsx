@@ -102,9 +102,6 @@ export default function AdminLoginPage() {
           </button>
         </form>
 
-        <p className="mt-6 text-center text-xs text-[#351525]/40">
-          First time? Register via API: POST /api/v1/auth/register
-        </p>
       </div>
     </div>
   );

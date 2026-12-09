@@ -43,8 +43,8 @@ export default function AdminProjectsPage() {
     setLoading(true);
     setError(null);
     try {
-      const data = await apiFetch<Project[]>("/projects");
-      setProjects(data);
+      const data = await apiFetch<{ projects: Project[]; total: number }>("/projects");
+      setProjects(data.projects || []);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to load projects");
       console.error("Failed to load projects:", err);
