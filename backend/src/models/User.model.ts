@@ -1,4 +1,5 @@
 import mongoose, { Schema, Document, Model } from "mongoose";
+import bcrypt from "bcryptjs";
 import { createHash, timingSafeEqual } from "crypto";
 
 export interface IUser extends Document {
@@ -24,7 +25,7 @@ const userSchema = new Schema<IUser>(
 );
 
 const hashPassword = (password: string): string => {
-  return createHash("sha256").update(password).digest("hex");
+  return bcrypt.hashSync(password, 12);
 };
 
 userSchema.pre("save", async function () {
@@ -36,11 +37,21 @@ userSchema.pre("save", async function () {
 userSchema.methods.comparePassword = async function (
   candidatePassword: string
 ): Promise<boolean> {
-  const hash = hashPassword(candidatePassword);
-  const stored = Buffer.from(this.password, "hex");
-  const candidate = Buffer.from(hash, "hex");
-  if (stored.length !== candidate.length) return false;
-  return timingSafeEqual(stored, candidate);
+  if (this.password.startsWith("$2")) {
+    return bcrypt.compare(candidatePassword, this.password);
+  }
+
+  if (/^[a-f0-9]{64}$/i.test(this.password)) {
+    const legacyHash = createHash("sha256").update(candidatePassword).digest("hex");
+    const stored = Buffer.from(this.password, "hex");
+    const candidate = Buffer.from(legacyHash, "hex");
+    if (stored.length !== candidate.length) return false;
+    const matches = timingSafeEqual(stored, candidate);
+    if (matches) this.password = await hashPassword(candidatePassword);
+    return matches;
+  }
+
+  return false;
 };
 
 userSchema.index({ email: 1 });

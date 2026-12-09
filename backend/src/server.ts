@@ -1,6 +1,6 @@
 import app from "./app.js";
 import { env } from "./config/env.js";
-import { connectDatabase } from "./config/database.js";
+import { connectDatabase, disconnectDatabase } from "./config/database.js";
 
 const startServer = async (): Promise<void> => {
   try {
@@ -11,13 +11,22 @@ const startServer = async (): Promise<void> => {
       console.log(`Health check: http://localhost:${env.PORT}/api/v1/health`);
     });
 
+    let shuttingDown = false;
     const shutdown = (signal: string): void => {
+      if (shuttingDown) return;
+      shuttingDown = true;
       console.log(`${signal} received. Closing server...`);
 
-      server.close(() => {
+      server.close(async () => {
+        await disconnectDatabase();
         console.log("Server closed.");
         process.exit(0);
       });
+
+      setTimeout(() => {
+        console.error("Forced shutdown after timeout.");
+        process.exit(1);
+      }, 10_000).unref();
     };
 
     process.on("SIGINT", () => shutdown("SIGINT"));

@@ -3,46 +3,50 @@ import { env } from "./env.js";
 
 let isConnected = false;
 
-export const connectDatabase = async (): Promise<void> => {
-  if (isConnected) {
-    console.log("MongoDB already connected.");
-    return;
-  }
-
-  if (!env.MONGODB_URI) {
-    console.warn("MongoDB URI is not configured. Running without database.");
-    return;
-  }
-
+const getDatabaseName = (uri: string): string => {
   try {
-    // Trim the URI and extract database name
-    const uri = env.MONGODB_URI.trim();
-    const pathPart = uri.split("?")[0];
-    const lastSegment = pathPart.split("/").pop() || "";
-    const dbName = lastSegment && lastSegment !== "" ? lastSegment : "siam_port";
+    const parsed = new URL(uri);
+    const uriDatabase = decodeURIComponent(parsed.pathname.replace(/^\/+/, ""));
+    return uriDatabase || env.MONGODB_DATABASE || "siam_port";
+  } catch {
+    return env.MONGODB_DATABASE || "siam_port";
+  }
+};
 
+export const connectDatabase = async (): Promise<void> => {
+  if (mongoose.connection.readyState === 1) {
+    isConnected = true;
+    return;
+  }
+
+  if (!env.MONGODB_URI) throw new Error("MONGODB_URI is not configured.");
+
+  const uri = env.MONGODB_URI;
+  const dbName = getDatabaseName(uri);
+  try {
     await mongoose.connect(uri, {
-      dbName: "siam_port",
+      dbName,
       maxPoolSize: 10,
-      serverSelectionTimeoutMS: 10000,
+      minPoolSize: 0,
+      serverSelectionTimeoutMS: 15000,
       socketTimeoutMS: 45000,
-      family: 4, // Use IPv4, skip trying IPv6
+      family: 4,
     });
 
+    await mongoose.connection.db?.admin().ping();
     isConnected = true;
-    console.log(`MongoDB connected successfully to database: ${dbName || "siam_port"}`);
+    console.log(`MongoDB connected successfully to database: ${dbName}`);
   } catch (error) {
-    console.error("MongoDB connection error:", error);
+    isConnected = false;
     throw error;
   }
 };
 
 export const disconnectDatabase = async (): Promise<void> => {
-  if (isConnected) {
+  if (mongoose.connection.readyState !== 0) {
     await mongoose.disconnect();
-    isConnected = false;
-    console.log("MongoDB disconnected.");
   }
+  isConnected = false;
 };
 
 export const getConnectionStatus = (): boolean => isConnected;

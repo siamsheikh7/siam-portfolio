@@ -2,6 +2,7 @@ import { Router } from "express";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { projectService } from "../services/project.service.js";
 import { AppError } from "../utils/appError.js";
+import { requireAuth } from "../middleware/auth.middleware.js";
 
 const router = Router();
 
@@ -30,7 +31,7 @@ router.get("/related/:slug", asyncHandler(async (req, res) => {
 }));
 
 // Admin routes (placeholder - add auth middleware later)
-router.post("/", asyncHandler(async (req, res) => {
+router.post("/", requireAuth, asyncHandler(async (req, res) => {
   const project = await projectService.create(req.body);
   res.status(201).json({ success: true, data: project });
 }));
@@ -40,27 +41,27 @@ router.get("/:id", asyncHandler(async (req, res) => {
   res.status(200).json({ success: true, data: project });
 }));
 
-router.put("/:id", asyncHandler(async (req, res) => {
+router.put("/:id", requireAuth, asyncHandler(async (req, res) => {
   const project = await projectService.update(req.params.id as string, req.body);
   res.status(200).json({ success: true, data: project });
 }));
 
-router.delete("/:id", asyncHandler(async (req, res) => {
+router.delete("/:id", requireAuth, asyncHandler(async (req, res) => {
   const project = await projectService.delete(req.params.id as string);
   res.status(200).json({ success: true, data: project });
 }));
 
-router.patch("/:id/publish", asyncHandler(async (req, res) => {
+router.patch("/:id/publish", requireAuth, asyncHandler(async (req, res) => {
   const project = await projectService.setPublishStatus(req.params.id as string, req.body.published);
   res.status(200).json({ success: true, data: project });
 }));
 
-router.patch("/:id/featured", asyncHandler(async (req, res) => {
+router.patch("/:id/featured", requireAuth, asyncHandler(async (req, res) => {
   const project = await projectService.setFeatured(req.params.id as string, req.body.featured);
   res.status(200).json({ success: true, data: project });
 }));
 
-router.patch("/:id/homepage", asyncHandler(async (req, res) => {
+router.patch("/:id/homepage", requireAuth, asyncHandler(async (req, res) => {
   const project = await projectService.setHomepage(req.params.id as string, req.body.homepage);
   res.status(200).json({ success: true, data: project });
 }));

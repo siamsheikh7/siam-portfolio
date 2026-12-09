@@ -6,7 +6,7 @@ const router = Router();
 
 router.post("/subscribe", asyncHandler(async (req, res) => {
   const { email } = req.body;
-  if (!email) {
+  if (typeof email !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return res.status(400).json({ success: false, message: "Email is required" });
   }
 

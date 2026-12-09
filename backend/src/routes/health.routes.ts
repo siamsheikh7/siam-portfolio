@@ -5,7 +5,7 @@ const router = Router();
 
 router.get("/", (_req, res) => {
   const dbStatus = getConnectionStatus();
-  res.status(200).json({
+  res.status(dbStatus ? 200 : 503).json({
     success: true,
     message: "Siam Port API is running",
     service: "siam-port-backend",

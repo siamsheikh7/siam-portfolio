@@ -2,6 +2,7 @@ import { Router } from "express";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { contactService } from "../services/contact.service.js";
 import { AppError } from "../utils/appError.js";
+import { requireAuth } from "../middleware/auth.middleware.js";
 
 const router = Router();
 
@@ -21,7 +22,7 @@ router.post("/", asyncHandler(async (req, res) => {
   res.status(201).json({ success: true, data: contact });
 }));
 
-router.get("/", asyncHandler(async (req, res) => {
+router.get("/", requireAuth, asyncHandler(async (req, res) => {
   const { status, limit, skip } = req.query;
   const result = await contactService.getAll({
     status: status as string,
@@ -31,17 +32,17 @@ router.get("/", asyncHandler(async (req, res) => {
   res.status(200).json({ success: true, data: result });
 }));
 
-router.get("/:id", asyncHandler(async (req, res) => {
+router.get("/:id", requireAuth, asyncHandler(async (req, res) => {
   const contact = await contactService.getById(req.params.id as string);
   res.status(200).json({ success: true, data: contact });
 }));
 
-router.patch("/:id/status", asyncHandler(async (req, res) => {
+router.patch("/:id/status", requireAuth, asyncHandler(async (req, res) => {
   const contact = await contactService.updateStatus(req.params.id as string, req.body.status);
   res.status(200).json({ success: true, data: contact });
 }));
 
-router.delete("/:id", asyncHandler(async (req, res) => {
+router.delete("/:id", requireAuth, asyncHandler(async (req, res) => {
   const contact = await contactService.delete(req.params.id as string);
   res.status(200).json({ success: true, data: contact });
 }));

@@ -2,6 +2,7 @@ import { Router } from "express";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { chatService } from "../services/chat.service.js";
 import { AppError } from "../utils/appError.js";
+import { requireAuth } from "../middleware/auth.middleware.js";
 
 const router = Router();
 
@@ -31,7 +32,7 @@ router.post("/conversations/:conversationId/messages", asyncHandler(async (req, 
   res.status(201).json({ success: true, data: chat });
 }));
 
-router.get("/conversations", asyncHandler(async (req, res) => {
+router.get("/conversations", requireAuth, asyncHandler(async (req, res) => {
   const { status, limit, skip } = req.query;
   const result = await chatService.getAllConversations({
     status: status as string,
@@ -41,17 +42,17 @@ router.get("/conversations", asyncHandler(async (req, res) => {
   res.status(200).json({ success: true, data: result });
 }));
 
-router.patch("/conversations/:conversationId/read", asyncHandler(async (req, res) => {
+router.patch("/conversations/:conversationId/read", requireAuth, asyncHandler(async (req, res) => {
   const chat = await chatService.markAsRead(req.params.conversationId as string);
   res.status(200).json({ success: true, data: chat });
 }));
 
-router.patch("/conversations/:conversationId/status", asyncHandler(async (req, res) => {
+router.patch("/conversations/:conversationId/status", requireAuth, asyncHandler(async (req, res) => {
   const chat = await chatService.updateStatus(req.params.conversationId as string, req.body.status);
   res.status(200).json({ success: true, data: chat });
 }));
 
-router.get("/unread-count", asyncHandler(async (_req, res) => {
+router.get("/unread-count", requireAuth, asyncHandler(async (_req, res) => {
   const count = await chatService.getUnreadCount();
   res.status(200).json({ success: true, data: { count } });
 }));

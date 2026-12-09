@@ -2,6 +2,7 @@ import { Router } from "express";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { experienceService } from "../services/experience.service.js";
 import { AppError } from "../utils/appError.js";
+import { requireAuth } from "../middleware/auth.middleware.js";
 
 const router = Router();
 
@@ -18,17 +19,17 @@ router.get("/:id", asyncHandler(async (req, res) => {
   res.status(200).json({ success: true, data: experience });
 }));
 
-router.post("/", asyncHandler(async (req, res) => {
+router.post("/", requireAuth, asyncHandler(async (req, res) => {
   const experience = await experienceService.create(req.body);
   res.status(201).json({ success: true, data: experience });
 }));
 
-router.put("/:id", asyncHandler(async (req, res) => {
+router.put("/:id", requireAuth, asyncHandler(async (req, res) => {
   const experience = await experienceService.update(req.params.id as string, req.body);
   res.status(200).json({ success: true, data: experience });
 }));
 
-router.delete("/:id", asyncHandler(async (req, res) => {
+router.delete("/:id", requireAuth, asyncHandler(async (req, res) => {
   const experience = await experienceService.delete(req.params.id as string);
   res.status(200).json({ success: true, data: experience });
 }));

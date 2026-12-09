@@ -2,10 +2,11 @@ import { Router } from "express";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { authService } from "../services/auth.service.js";
 import { AppError } from "../utils/appError.js";
+import { requireAuth } from "../middleware/auth.middleware.js";
 
 const router = Router();
 
-router.post("/register", asyncHandler(async (req, res) => {
+router.post("/register", requireAuth, asyncHandler(async (req, res) => {
   const { name, email, password } = req.body;
   if (!name || !email || !password) {
     throw new AppError("Name, email, and password are required", 400);
